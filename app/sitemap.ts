@@ -16,25 +16,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${siteConfig.url}/blog`,
+      url: `${siteConfig.url}/blog/`,
       lastModified: lastUpdated,
       changeFrequency: 'daily' as const,
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/about`,
+      url: `${siteConfig.url}/about/`,
       lastModified: lastUpdated,
       changeFrequency: 'monthly' as const,
       priority: 0.5,
     },
     {
-      url: `${siteConfig.url}/projects`,
+      url: `${siteConfig.url}/projects/`,
       lastModified: lastUpdated,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     },
     {
-      url: `${siteConfig.url}/experience`,
+      url: `${siteConfig.url}/experience/`,
       lastModified: lastUpdated,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
@@ -42,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   const blogPages = blogData.posts.map((post) => ({
-    url: `${siteConfig.url}/blog/${post.slug}`,
+    url: `${siteConfig.url}/blog/${post.slug}/`,
     lastModified: post.publishedAt || lastUpdated,
     changeFrequency: 'weekly' as const,
     priority: 0.6,

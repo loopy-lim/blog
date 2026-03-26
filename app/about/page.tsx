@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About | ${siteConfig.title}`,
     description: `${siteConfig.author}에 대해 알아보세요. 기술 스택, 경험, 프로젝트 등을 소개합니다.`,
-    url: `${siteConfig.url}/about`,
+    url: `${siteConfig.url}/about/`,
     siteName: siteConfig.title,
     locale: "ko_KR",
     type: "profile",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     images: ["/images/og/default.jpg"],
   },
   alternates: {
-    canonical: `${siteConfig.url}/about`,
+    canonical: `${siteConfig.url}/about/`,
   },
 };
 

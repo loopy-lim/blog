@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         images: [ogImageUrl],
       },
       alternates: {
-        canonical: `${siteConfig.url}/blog/${slug}`,
+        canonical: `${siteConfig.url}/blog/${slug}/`,
       },
     }
   } catch (error) {
@@ -108,13 +108,13 @@ export default async function BlogPostPage({
       publishedAt: publishedAt || new Date().toISOString(),
       author: siteConfig.author,
       images: jsonLdImage ? [jsonLdImage] : [],
-      url: `${siteConfig.url}/blog/${slug}`,
+      url: `${siteConfig.url}/blog/${slug}/`,
     }
 
     const breadcrumbData = [
       { name: 'Home', url: siteConfig.url },
-      { name: 'Blog', url: `${siteConfig.url}/blog` },
-      { name: title, url: `${siteConfig.url}/blog/${slug}` },
+      { name: 'Blog', url: `${siteConfig.url}/blog/` },
+      { name: title, url: `${siteConfig.url}/blog/${slug}/` },
     ]
 
     return (

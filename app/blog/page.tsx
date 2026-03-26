@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Blog | ${siteConfig.title}`,
     description: '기술적인 도전, 배움의 기록, 그리고 일상의 생각들을 공유합니다.',
-    url: `${siteConfig.url}/blog`,
+    url: `${siteConfig.url}/blog/`,
     siteName: siteConfig.title,
     locale: 'ko_KR',
     type: 'website',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     images: ['/images/og/default.jpg'],
   },
   alternates: {
-    canonical: `${siteConfig.url}/blog`,
+    canonical: `${siteConfig.url}/blog/`,
   },
 }
 
