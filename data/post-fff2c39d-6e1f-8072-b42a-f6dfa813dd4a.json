@@ -2,10 +2,10 @@
   "id": "fff2c39d-6e1f-8072-b42a-f6dfa813dd4a",
   "title": "리눅스에서 TCP 네트워크 응용프로그램 작성하기위한 전반적인 모든 것",
   "slug": "fff2c39d-6e1f-8072-b42a-f6dfa813dd4a",
-  "description": "",
+  "description": "CSAPP 11장을 바탕으로 Client-Server 모델, TCP 세그먼트, Handshake, 소켓 통신의 전반적인 흐름을 정리했어요.",
   "publishedAt": "2024-08-16",
   "tags": [
     "Network"
   ],
-  "coverImage": "https://www.notion.so/images/page-cover/gradients_11.jpg"
+  "coverImage": "https://app.notion.com/images/page-cover/gradients_11.jpg"
 }

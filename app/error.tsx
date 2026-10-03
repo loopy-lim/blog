@@ -1,48 +1,47 @@
-'use client'
+"use client";
 
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
-type ErrorWithDigest = Error & { digest?: string }
+type ErrorWithDigest = Error & { digest?: string };
 
 export default function Error({
   error,
   reset,
 }: {
-  error: ErrorWithDigest
-  reset: () => void
+  error: ErrorWithDigest;
+  reset: () => void;
 }) {
   useEffect(() => {
-    console.error('App Router error boundary caught an error:', error)
+    console.error("App Router error boundary caught an error:", error);
     if (error?.digest) {
-      console.error('Error digest:', error.digest)
+      console.error("Error digest:", error.digest);
     }
-  }, [error])
+  }, [error]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="w-full max-w-lg rounded-xl glass-panel p-12 border border-white/40 relative overflow-hidden">
-        {/* Subtle top light effect */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-        
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Something went wrong.</h1>
-        <p className="mt-4 text-base text-muted font-medium leading-relaxed">
-          The page failed to render properly. <br />
-          Please try again or check back later.
+    <div className="flex min-h-screen items-center justify-center px-6">
+      <div className="glass-panel border-border relative w-full max-w-lg overflow-hidden rounded-xl border p-12">
+        <h1 className="text-foreground text-3xl font-bold tracking-tight">
+          페이지를 불러오지 못했습니다.
+        </h1>
+        <p className="text-muted mt-4 text-base leading-relaxed font-medium">
+          잠시 후 다시 시도해주세요. 문제가 계속되면 홈에서 다른 글을 확인할 수
+          있습니다.
         </p>
 
-        <div className="mt-10 rounded-lg bg-black/[0.03] border border-black/[0.05] p-6 text-[13px] font-mono text-muted/80 break-all leading-relaxed">
-          <span className="text-foreground/40 mr-2">DIGEST:</span>
-          {error?.digest ?? 'N/A'}
+        <div className="bg-surface-alt border-border text-muted mt-10 rounded-lg border p-6 font-mono text-[13px] leading-relaxed break-all">
+          <span className="text-muted mr-2">DIGEST:</span>
+          {error?.digest ?? "N/A"}
         </div>
 
         <button
           type="button"
           onClick={reset}
-          className="mt-10 inline-flex items-center justify-center w-full sm:w-auto rounded-lg bg-foreground text-background px-8 py-3.5 text-sm font-bold hover:bg-accent transition-all duration-300 active:scale-[0.98]"
+          className="bg-foreground text-background mt-10 inline-flex w-full items-center justify-center rounded-lg px-8 py-3.5 text-sm font-bold transition-colors duration-300 hover:opacity-85 active:scale-[0.98] sm:w-auto"
         >
-          Try again
+          다시 시도
         </button>
       </div>
-    </main>
-  )
+    </div>
+  );
 }

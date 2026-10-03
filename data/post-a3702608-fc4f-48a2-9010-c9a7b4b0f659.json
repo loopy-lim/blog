@@ -2,11 +2,11 @@
   "id": "a3702608-fc4f-48a2-9010-c9a7b4b0f659",
   "title": "Econovation Recruit",
   "slug": "a3702608-fc4f-48a2-9010-c9a7b4b0f659",
-  "description": "",
+  "description": "Econovation 동아리 신입모집 웹을 Next.js로 개발하면서 겪은 보안, 칸반보드, 백업 문제와 사용자 피드백 경험을 정리했어요.",
   "publishedAt": "2024-07-30",
   "tags": [
     "Next.js",
     "React"
   ],
-  "coverImage": "https://www.notion.so/images/page-cover/gradients_2.png"
+  "coverImage": "https://app.notion.com/images/page-cover/gradients_2.png"
 }

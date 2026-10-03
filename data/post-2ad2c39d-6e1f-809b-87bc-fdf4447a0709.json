@@ -2,10 +2,10 @@
   "id": "2ad2c39d-6e1f-809b-87bc-fdf4447a0709",
   "title": "리엑트 스터디(JSX, React Fiber)",
   "slug": "2ad2c39d-6e1f-809b-87bc-fdf4447a0709",
-  "description": "리엑트 스터디",
+  "description": "JSX의 정의와 변환 원리, 가상 DOM의 탄생 배경, 그리고 리액트 파이버 아키텍처를 살펴봤어요.",
   "publishedAt": "2025-11-16",
   "tags": [
     "React"
   ],
-  "coverImage": "https://www.notion.so/images/page-cover/gradients_3.png"
+  "coverImage": "https://app.notion.com/images/page-cover/gradients_3.png"
 }

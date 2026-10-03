@@ -1,257 +1,169 @@
-'use client'
+"use client";
 
-import React, { useState, useEffect, useRef } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Github, Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react'
-import { siteConfig } from '@/site.config'
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { resume } from "@/lib/data";
+import { ThemeSelect } from "@/components/ui/ThemeSelect";
+import { DotLogo } from "@/components/ui/DotLogo";
 
 const navItems = [
-  { name: 'Home', href: '/' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'About', href: '/about' },
-]
-
-const aboutSubItems = [
-  { name: '소개', href: '/about' },
-  { name: '프로젝트', href: '/projects' },
-  { name: '경력', href: '/experience' },
-]
+  { name: "홈", href: "/" },
+  { name: "글", href: "/blog" },
+  { name: "소개", href: "/about" },
+];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false)
-  const pathname = usePathname()
-  const dropdownButtonRef = useRef<HTMLButtonElement>(null)
-  const dropdownRef = useRef<HTMLDivElement>(null)
-  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0 })
+  const pathname = usePathname();
+  return <Navigation key={pathname} pathname={pathname} />;
+}
+
+function Navigation({ pathname }: { pathname: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    const update = () => setScrolled(window.scrollY > 32);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
-    }
+    if (!menuOpen) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    const trigger = triggerRef.current;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", onResize);
     return () => {
-      document.body.style.overflow = 'unset'
-    }
-  }, [mobileMenuOpen])
+      desktop.removeEventListener("change", onResize);
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [menuOpen]);
 
-  useEffect(() => {
-    setScrolled(false)
-    setMobileMenuOpen(false)
-    setAboutDropdownOpen(false)
-  }, [pathname])
-
-  // 외부 클릭 시 dropdown 닫기
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current && !dropdownRef.current.contains(event.target as Node) &&
-        dropdownButtonRef.current && !dropdownButtonRef.current.contains(event.target as Node)
-      ) {
-        setAboutDropdownOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  // dropdown 위치 계산
-  useEffect(() => {
-    if (aboutDropdownOpen && dropdownButtonRef.current) {
-      const buttonRect = dropdownButtonRef.current.getBoundingClientRect()
-      setDropdownPosition({
-        top: buttonRect.bottom + 8,
-        left: buttonRect.left,
-      })
-    }
-  }, [aboutDropdownOpen, scrolled])
-
-  // About 관련 페이지인지 확인
-  const isAboutActive = pathname.startsWith('/about') || pathname.startsWith('/projects') || pathname.startsWith('/experience')
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : href === "/about"
+        ? ["/about", "/projects", "/experience"].some((route) =>
+            pathname.startsWith(route),
+          )
+        : pathname.startsWith(href);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[100] px-4 py-4 sm:py-6 flex justify-center pointer-events-none">
-      <motion.nav
-        initial={false}
-        animate={{
-          backgroundColor: scrolled ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.4)',
-          backdropFilter: scrolled ? 'blur(24px) saturate(110%)' : 'blur(12px) saturate(100%)',
-          borderRadius: scrolled ? '2rem' : '1.5rem',
-          maxWidth: scrolled ? '450px' : '1024px',
-          width: '100%',
-          paddingLeft: scrolled ? '1.25rem' : '1.5rem',
-          paddingRight: scrolled ? '1.25rem' : '1.5rem',
-          paddingTop: '0.625rem',
-          paddingBottom: '0.625rem',
-          gap: scrolled ? '2rem' : '1rem',
-        }}
-        transition={{
-          type: 'spring',
-          stiffness: 260,
-          damping: 30,
-        }}
-        className="flex items-center justify-between pointer-events-auto overflow-hidden border border-white/40 shadow-xl shadow-black/[0.03]"
-      >
-        {/* Logo / Title Area */}
-        <Link href="/" className="flex items-center gap-2 group shrink-0">
-          <div className="w-8 h-8 rounded-full flex items-center justify-center bg-foreground relative overflow-hidden transition-all group-hover:bg-accent">
-            <div className="w-2.5 h-2.5 rounded-full bg-background absolute bottom-1 right-1" />
-          </div>
-
-          <AnimatePresence>
-            {!scrolled && (
-              <motion.span
-                key="nav-title"
-                initial={{ opacity: 0, x: -10, width: 0 }}
-                animate={{ opacity: 1, x: 0, width: 'auto' }}
-                exit={{ opacity: 0, x: -10, width: 0 }}
-                className="text-[14px] font-black tracking-tight text-foreground whitespace-nowrap hidden sm:inline-block overflow-hidden"
-              >
-                {siteConfig.author}
-              </motion.span>
-            )}
-          </AnimatePresence>
+    <header
+      data-scrolled={scrolled}
+      className="pointer-events-none sticky top-0 z-50 h-22 py-3"
+    >
+      <div className="nav-glass pointer-events-auto mx-auto flex items-center justify-between gap-2 border md:grid md:grid-cols-[1fr_auto_1fr]">
+        <Link
+          href="/"
+          className="group flex min-h-11 w-fit shrink-0 items-center gap-2.5"
+          aria-label="loopy 홈"
+        >
+          <DotLogo className="nav-brand-mark text-foreground group-hover:text-accent transition-colors" />
+          <span className="text-[1.25rem] leading-none font-semibold tracking-[-0.05em]">
+            loopy
+          </span>
         </Link>
-
-        {/* Desktop Nav Links */}
-        <div className="hidden md:flex items-center gap-1">
-          {navItems.filter(item => item.name !== 'About').map((item) => {
-            const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`relative px-4 py-2 text-[13px] font-bold transition-all duration-300 rounded-full group ${
-                  isActive
-                    ? 'text-accent'
-                    : 'text-muted/60 hover:text-foreground'
-                }`}
-              >
-                <span className="relative z-10">{item.name}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="nav-pill-active"
-                    className="absolute inset-0 bg-accent/[0.03] border border-accent/10 rounded-full -z-0"
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
-              </Link>
-            )
-          })}
-
-          {/* About Dropdown Button */}
-          <button
-            ref={dropdownButtonRef}
-            onClick={() => setAboutDropdownOpen(!aboutDropdownOpen)}
-            className={`relative px-4 py-2 text-[13px] font-bold transition-all duration-300 rounded-full flex items-center gap-1 ${
-              isAboutActive
-                ? 'text-accent'
-                : 'text-muted/60 hover:text-foreground'
-            }`}
-          >
-            <span className="relative z-10">About</span>
-            <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${aboutDropdownOpen ? 'rotate-180' : ''}`} />
-            {isAboutActive && (
-              <motion.div
-                layoutId="nav-pill-active-about"
-                className="absolute inset-0 bg-accent/[0.03] border border-accent/10 rounded-full -z-0"
-                transition={{ type: 'spring', bounce: 0.2, duration: 0.6 }}
+        <nav aria-label="주 메뉴" className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`nav-link ${isActive(item.href) ? "text-foreground" : "text-muted"}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`nav-current-dot ${isActive(item.href) ? "bg-accent" : "bg-transparent"}`}
               />
-            )}
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center justify-end gap-1">
+          <ThemeSelect />
+          <button
+            ref={triggerRef}
+            type="button"
+            aria-label="메뉴 열기"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen(true)}
+            className="nav-control md:hidden"
+          >
+            <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>
-
-          <div className="w-px h-4 bg-border/40 mx-2" />
-
+        </div>
+      </div>
+      <dialog
+        ref={dialogRef}
+        id="mobile-navigation"
+        aria-labelledby="mobile-menu-title"
+        onClose={() => setMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setMenuOpen(false);
+        }}
+        className="border-border bg-surface text-foreground pointer-events-auto fixed inset-x-0 top-4 m-auto w-[calc(100%-2rem)] max-w-sm rounded-xl border p-6"
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <h2
+            id="mobile-menu-title"
+            className="flex items-center gap-2.5 font-semibold tracking-tight"
+          >
+            <DotLogo className="size-7" />
+            <span>
+              loopy <span className="sr-only">메뉴</span>
+            </span>
+          </h2>
+          <button
+            type="button"
+            aria-label="메뉴 닫기"
+            onClick={() => setMenuOpen(false)}
+            className="nav-control"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <nav aria-label="모바일 주 메뉴" className="flex flex-col">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+              className={`hover:bg-surface-alt flex items-center gap-3 rounded-lg px-3 py-3 text-base ${isActive(item.href) ? "text-foreground" : "text-muted"}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`nav-current-dot ${isActive(item.href) ? "bg-accent" : "bg-transparent"}`}
+              />
+              {item.name}
+            </Link>
+          ))}
           <a
-            href={siteConfig.links.github}
+            href={resume.basics.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-muted/40 hover:text-foreground transition-all duration-300 shrink-0"
+            className="border-border text-muted mt-4 flex items-center justify-between border-t px-3 pt-4 text-sm"
           >
-            <Github size={18} />
+            GitHub <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-foreground shrink-0 pointer-events-auto"
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </motion.nav>
-
-      {/* About Dropdown Menu - rendered at header level to escape overflow-hidden */}
-      <AnimatePresence>
-        {aboutDropdownOpen && (
-          <motion.div
-            ref={dropdownRef}
-            initial={{ opacity: 0, y: -5, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -5, scale: 0.95 }}
-            transition={{ duration: 0.15 }}
-            style={{
-              position: 'fixed',
-              top: dropdownPosition.top,
-              left: dropdownPosition.left,
-            }}
-            className="w-36 bg-white/95 backdrop-blur-xl rounded-xl shadow-lg border border-gray-200/50 py-1.5 z-[101] pointer-events-auto"
-          >
-            {aboutSubItems.map((subItem) => (
-              <Link
-                key={subItem.name}
-                href={subItem.href}
-                onClick={() => setAboutDropdownOpen(false)}
-                className={`block px-4 py-2 text-[13px] font-medium transition-colors ${
-                  pathname === subItem.href
-                    ? 'text-accent bg-accent/5'
-                    : 'text-gray-700 hover:text-accent hover:bg-gray-50'
-                }`}
-              >
-                {subItem.name}
-              </Link>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className="absolute top-20 left-4 right-4 bg-white/90 backdrop-blur-2xl rounded-[2rem] p-8 shadow-2xl md:hidden pointer-events-auto border border-white/40"
-          >
-            <div className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between px-4 py-4 text-xl font-bold text-foreground border-b border-border/40 last:border-0"
-                >
-                  {item.name}
-                  <ArrowUpRight size={20} className="text-muted/20" />
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </nav>
+      </dialog>
     </header>
-  )
+  );
 }

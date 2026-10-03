@@ -1,96 +1,197 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
+import { useEffect, useRef, useState } from "react";
+import { ImageOff, Maximize2, X } from "lucide-react";
 
 interface ZoomableImageProps {
-  src: string
-  alt: string
-  caption?: string
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
+function imageTransform(from: DOMRect, to: DOMRect) {
+  if (!to.width || !to.height) return "none";
+  return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+}
+
+const zoomTiming = { easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
+
 export function ZoomableImage({ src, alt, caption }: ZoomableImageProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const sourceRef = useRef<HTMLImageElement>(null);
+  const expandedRef = useRef<HTMLImageElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const animationRef = useRef<Animation | null>(null);
+  const closingRef = useRef(false);
 
-  // ESC 키로 닫기
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false)
+  const closeImage = () => {
+    const dialog = dialogRef.current;
+    const image = expandedRef.current;
+    const source = sourceRef.current;
+    if (!dialog?.open || closingRef.current) return;
+    closingRef.current = true;
+    dialog.dataset.closing = "true";
+    if (
+      !image ||
+      !source ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setIsOpen(false);
+      return;
     }
-    window.addEventListener('keydown', handleEsc)
-    return () => window.removeEventListener('keydown', handleEsc)
-  }, [])
+    // Preserve the current position even when closing before opening finishes.
+    const current = image.getBoundingClientRect();
+    animationRef.current?.cancel();
+    const expanded = image.getBoundingClientRect();
+    const animation = image.animate(
+      [
+        { transform: imageTransform(current, expanded), borderRadius: "8px" },
+        {
+          transform: imageTransform(source.getBoundingClientRect(), expanded),
+          borderRadius: "8px",
+        },
+      ],
+      { ...zoomTiming, duration: 280, fill: "forwards" },
+    );
+    animationRef.current = animation;
+    animation.onfinish = () => setIsOpen(false);
+  };
+  const handleImageError = () => {
+    setIsOpen(false);
+    setFailed(true);
+  };
 
-  // 모달 오픈 시 스크롤 방지
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    const scrollPosition = { left: window.scrollX, top: window.scrollY };
+    const trigger = triggerRef.current;
+    const source = sourceRef.current;
+    const origin = source?.getBoundingClientRect();
+    closingRef.current = false;
+    delete dialog.dataset.closing;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    if (trigger) trigger.dataset.zoomed = "true";
+
+    const image = expandedRef.current;
+    if (
+      image &&
+      origin &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      animationRef.current = image.animate(
+        [
+          {
+            transform: imageTransform(origin, image.getBoundingClientRect()),
+            borderRadius: "8px",
+          },
+          { transform: "none", borderRadius: "8px" },
+        ],
+        { ...zoomTiming, duration: 420 },
+      );
     }
-  }, [isOpen])
+    return () => {
+      animationRef.current?.cancel();
+      animationRef.current = null;
+      closingRef.current = false;
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (trigger) {
+        delete trigger.dataset.zoomed;
+        if (trigger.isConnected) {
+          trigger.focus({ preventScroll: true });
+          if (
+            window.scrollX !== scrollPosition.left ||
+            window.scrollY !== scrollPosition.top
+          )
+            window.scrollTo({ ...scrollPosition, behavior: "instant" });
+        }
+      }
+    };
+  }, [isOpen]);
+
+  if (failed)
+    return (
+      <div className="border-border bg-surface-alt text-muted flex min-h-32 items-center justify-center gap-3 rounded-lg border p-6 text-sm">
+        <ImageOff size={18} aria-hidden="true" />
+        이미지를 불러오지 못했습니다.
+      </div>
+    );
 
   return (
     <>
-      <div 
-        className="relative w-full rounded-lg overflow-hidden border border-border bg-stone-50 flex justify-center mx-auto transition-all duration-500 hover:border-accent/20 cursor-zoom-in"
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label={`${alt} 확대 보기`}
+        aria-haspopup="dialog"
+        className="image-zoom-trigger border-border bg-surface-alt group/zoom relative block w-full cursor-zoom-in overflow-hidden rounded-lg border"
         onClick={() => setIsOpen(true)}
       >
         <img
+          ref={sourceRef}
           src={src}
           alt={alt}
-          className="max-w-full h-auto object-contain block mx-auto transition-transform duration-700 hover:scale-[1.01] max-h-[75vh]"
+          loading="lazy"
+          decoding="async"
+          onError={handleImageError}
+          className="mx-auto block max-h-[75vh] max-w-full object-contain"
         />
-      </div>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 md:p-10 cursor-zoom-out"
-            onClick={() => setIsOpen(false)}
+        <span className="image-zoom-hint" aria-hidden="true">
+          <Maximize2 size={16} />
+        </span>
+      </button>
+      <dialog
+        ref={dialogRef}
+        aria-label={`${caption || alt} 확대 보기`}
+        onClose={(event) => {
+          if (!event.currentTarget.open) setIsOpen(false);
+        }}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeImage();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeImage();
+        }}
+        className="image-zoom-dialog text-foreground"
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          aria-label="확대 이미지 닫기"
+          onClick={closeImage}
+          className="image-zoom-close"
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+        <figure className="image-zoom-figure">
+          <button
+            type="button"
+            aria-label="이미지를 닫고 본문으로 돌아가기"
+            onClick={closeImage}
+            className="image-zoom-media"
           >
-            <motion.button
-              className="fixed top-6 right-6 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors z-[110]"
-              onClick={(e) => {
-                e.stopPropagation()
-                setIsOpen(false)
-              }}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <X size={24} />
-            </motion.button>
-
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative max-w-7xl max-h-full flex flex-col items-center cursor-zoom-out"
-            >
-              <img
-                src={src}
-                alt={alt}
-                className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
-              />
-              {caption && (
-                <motion.p 
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="mt-4 text-white/80 text-center font-medium max-w-2xl px-4"
-                >
-                  {caption}
-                </motion.p>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <img
+              ref={expandedRef}
+              src={src}
+              alt={alt}
+              onError={handleImageError}
+              draggable={false}
+            />
+          </button>
+          {caption && (
+            <figcaption className="image-zoom-caption">{caption}</figcaption>
+          )}
+        </figure>
+      </dialog>
     </>
-  )
+  );
 }

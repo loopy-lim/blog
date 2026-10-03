@@ -1,10 +1,50 @@
 {
   "posts": [
     {
+      "id": "3322c39d-6e1f-8177-8abf-e00b3c972473",
+      "title": "Rust로 test262 읽기, 2주차: ",
+      "slug": "rust-test262-week2-runner-flow",
+      "description": "Rust로 test262를 공부하며 2주차에는 frontmatter metadata를 실제 ",
+      "publishedAt": "2026-03-29",
+      "tags": [],
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/944743ac-517a-4b40-87be-bda52668da3b/ai-generated-1774786555931.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=db475072a7e8d1384c5c57c457ee472de955f8523dc28f598fc7ce3f705e43e9&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+    },
+    {
+      "id": "32d2c39d-6e1f-8044-a614-ee3852038293",
+      "title": "Tearing부터 Zustand까지 — useSyncExternalStore 완전 해부",
+      "slug": "useSyncExternalStore",
+      "description": "React Concurrent Rendering에서 발생하는 Tearing 문제를 이해하고, useSyncExternalStore가 이를 어떻게 해결하는지, 그리고 Zustand와 TanStack Query가 내부적으로 이 훅을 어떻게 활용하는지 깊이 파헤칩니다.",
+      "publishedAt": "2026-03-21",
+      "tags": [
+        "React"
+      ],
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9d8260a0-427d-4d1e-89f7-0457377c408e/ai-generated-1774786269360.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=59693da745357ab4bf600a00d8d2dba09f97cf2b7fd0f5d1198a1ab17e3e24b0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+    },
+    {
+      "id": "3252c39d-6e1f-8181-820a-d25f50ab44bc",
+      "title": "Rust로 test262 읽기, 1주차: 실행기보다 분석기부터",
+      "slug": "rust-test262-week1-frontmatter-parser",
+      "description": "Rust로 test262를 공부하며 1주차에는 frontmatter metadata를 읽는 작은 분석기부터 만들었다.",
+      "publishedAt": "2026-03-16",
+      "tags": [],
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/1385673f-33d9-4f10-a378-289804cfd5fb/ai-generated-1774786328496.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=dff4eaf5c6e95caf932ee069d7f9431ce98ad8493e75d6911fb76ee38d442ed5&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+    },
+    {
+      "id": "31f2c39d-6e1f-81d2-bdc6-e79c271a5af4",
+      "title": "Rust로 JavaScript 엔진과 test262 runner를 공부해보려는 이유",
+      "slug": "why-i-study-rust-javascript-engine-and-test262",
+      "description": "프론트엔드 개발자로 일하면서 익숙하게 써온 JavaScript를, 이번에는 런타임·메모리 모델·GC·test262 관점에서 Rust와 함께 다시 공부해보려 합니다. 왜 이 공부를 시작하는지, 어디까지를 목표로 삼는지, 그리고 의도적으로 배제하는 범위까지 정리한 출발점입니다.",
+      "publishedAt": "2026-03-11",
+      "tags": [
+        "AI"
+      ],
+      "coverImage": "https://app.notion.com/images/page-cover/met_william_morris_1877_willow.jpg"
+    },
+    {
       "id": "4d561a5c-4ef0-4e35-a40d-b3693a74b55d",
       "title": "Flutter OOM 트러블슈팅 — 메모리 1.5GB → 700MB, 53% 절감한 과정",
       "slug": "flutter-oom-troubleshooting",
-      "description": "Crashlytics → DevTools 프로파일링 → 가설 검증으로 Flutter 앱 메모리 문제를 해결한 과정",
+      "description": "Crashlytics → DevTools 프로파일링 → 가설 검증으로 Flutter 앱 메모리 문제를 해결한 과정을 정리했어요.",
       "publishedAt": "2026-02-27",
       "tags": [
         "Flutter",
@@ -15,7 +55,7 @@
       "id": "3132c39d-6e1f-80d1-8d5b-c3e1d2caf600",
       "title": "Node → Bun 전환으로 CI/CD 파이프라인 49% 단축한 이야기",
       "slug": "node-to-bun-cicd-pipeline-optimization",
-      "description": "yarn에서 Bun으로 전환하고, Docker 캐시 전략을 최적화해 배포 시간을 13분에서 4분대로 줄인 과정을 정리했다.",
+      "description": "yarn에서 Bun으로 전환하고, Docker 캐시 전략을 최적화해 CI/CD 파이프라인을 13분에서 6분 39초로, 49% 단축한 과정을 정리했어요.",
       "publishedAt": "2026-02-26",
       "tags": [
         "Bun",
@@ -26,7 +66,7 @@
       "id": "2ba2c39d-6e1f-80c5-b568-f0d0d61d41f3",
       "title": "리엑트 스터디(리액트 훅 깊게 살펴보기)",
       "slug": "2ba2c39d-6e1f-80c5-b568-f0d0d61d41f3",
-      "description": "리엑트 스터디",
+      "description": "useState, useEffect, useMemo, useCallback, useRef, useContext까지 — 리액트 훅을 하나하나 깊게 파헤쳐봤어요.",
       "publishedAt": "2025-11-30",
       "tags": [
         "React"
@@ -36,45 +76,45 @@
       "id": "2ad2c39d-6e1f-809b-87bc-fdf4447a0709",
       "title": "리엑트 스터디(JSX, React Fiber)",
       "slug": "2ad2c39d-6e1f-809b-87bc-fdf4447a0709",
-      "description": "리엑트 스터디",
+      "description": "JSX의 정의와 변환 원리, 가상 DOM의 탄생 배경, 그리고 리액트 파이버 아키텍처를 살펴봤어요.",
       "publishedAt": "2025-11-16",
       "tags": [
         "React"
       ],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_3.png"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_3.png"
     },
     {
       "id": "1182c39d-6e1f-808b-83e9-d0fe3146c362",
       "title": "잘 넘어지는 법",
       "slug": "1182c39d-6e1f-808b-83e9-d0fe3146c362",
-      "description": "걷는 것보다 더 중요했던 넘어졌을 때 “일어나는 법”",
+      "description": "걷는 것보다 더 중요했던 넘어졌을 때 '일어나는 법'에 대해 이야기했어요.",
       "publishedAt": "2024-10-07",
       "tags": [
         "회고"
       ],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_5.png"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_5.png"
     },
     {
       "id": "70c667b9-7b8c-40f3-8a7e-1230279b6227",
       "title": "정글 6기 9주차 회고",
       "slug": "70c667b9-7b8c-40f3-8a7e-1230279b6227",
-      "description": "",
+      "description": "OS 디버깅이 익숙해지면서 느낀 성장, 하고 싶은 일에 대한 고민, 그리고 취업 걱정까지 담은 정글 9주차 회고예요.",
       "publishedAt": "2024-09-24",
       "tags": [
         "회고"
       ],
-      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9799913d-5c0e-41be-bcc3-33e979c95082/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466QPP5SB2Q%2F20260307%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260307T140801Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCTmGUgYfW7nW87l89YqcYel4b6B%2FqNgMdUC54%2BXbYzzQIhAKK87W5PaemRg%2BVi8E33Ct0g7euqLT11ShjPJYZEyZyFKogECP3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgxT0RBN0z50bBlXaQkq3AMDiq83hVrslBIMOjmGTmqtL3EZNhoBsnpF7d0ZK4VY2ld7tTHZWYIYjoxEDPTa5vezOPGRMDS9qmXyirruChA02tiTi4mlP6AMLFdbMy7oEdUHrq15I%2BzTUM3UXLSR5wz9ouLT6iT0gjEGy89LPh3XK3W%2BAQvFwppNRE%2BuYitffryOOWcgML1MXBLwfd%2FNXHMPGDbRETTc7dt71aRyWz0mI4bMhwtqxfMg0byxJ52HLerxyFVWPA04vk4HlHypmFV49g2PobHuDKHaHhMQ6DkLafahM9nQ2Yca5vyEN2LuUimraOZo9SUIUF%2FHw9fK7Hb1KqFkKANOEZgi6Gr%2FV5TWRCHXT8NSAOSTRqWu7Dt1ERKVqquy64Hy6YYgYhWcoruI8uE%2B63nw%2FBv3qJJXO3QGYRYEN%2FaK5dWpFBBhsxZOvnYU%2BM%2FQzNjgHiOQptMQmL1Ri17834IyY4K7WCSsK%2BJ0qrNoIsdS5YjbHg53Jyj%2FhGwZInUuazDtQBZFdt7K23hu0cQObJX3rYmnvVpSVIyEtXIFt611ic%2BNNTiGah04P344WTXfcunbzwquMIOnBO6tVmr5eFbtKmVfml74RA79mPfFUYH%2FHH7WDhGk2%2F3UOn%2BMggKwgjknQiIapjCLq7DNBjqkATUhg8TFwD5heaulaIqovBCGu9nCwfxCakbYAylYei3u71V25G6gV%2BYmJqgmV3LWTyY0y6EcNqK46Vx%2FSwiYtGEoLUNPy7iapRuOdZ%2FIwXKyFKnFe9AcHiF6BRqNbmO8YdG8Q5eqXiU%2FETR%2BbdH2qsy402dA%2FFcTRKSHNhXqa82ygW0vQ1xT6M%2Bs5yj%2BcJsAJPqJbeefDxiUEzMBqJyOJoXUVg1d&X-Amz-Signature=d089dcbca5737f6fdf31fffaa2dae9c857bed38f3b4a6c3b70b47506e1f55353&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9799913d-5c0e-41be-bcc3-33e979c95082/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=838ed3be036fb6d5f232477e860cd5043ac7d78fafc40539d9053e2f5c775540&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
     },
     {
       "id": "fff2c39d-6e1f-8072-b42a-f6dfa813dd4a",
       "title": "리눅스에서 TCP 네트워크 응용프로그램 작성하기위한 전반적인 모든 것",
       "slug": "fff2c39d-6e1f-8072-b42a-f6dfa813dd4a",
-      "description": "",
+      "description": "CSAPP 11장을 바탕으로 Client-Server 모델, TCP 세그먼트, Handshake, 소켓 통신의 전반적인 흐름을 정리했어요.",
       "publishedAt": "2024-08-16",
       "tags": [
         "Network"
       ],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_11.jpg"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_11.jpg"
     },
     {
       "id": "30e96c9e-4d4a-4e17-95a7-774d603bfd9d",
@@ -85,75 +125,75 @@
       "tags": [
         "Network"
       ],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_3.png"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_3.png"
     },
     {
       "id": "b8c74d25-5d22-49bf-89e5-31ae0d33fb68",
       "title": "요즘 어떤 프레임워크를 선택해야할까?(2023을 되돌아보며)",
       "slug": "b8c74d25-5d22-49bf-89e5-31ae0d33fb68",
-      "description": "",
+      "description": "2023년을 되돌아보며 Next.js, Astro, Tailwind, Bun, Rust, React-Native 등 관심 있는 프레임워크와 기술들을 정리했어요.",
       "publishedAt": "2024-08-01",
       "tags": [
         "React",
         "Next.js",
         "Bun"
       ],
-      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/c17afbee-3fc4-4d4a-830d-4fc098959a5e/qxwioqacqowb1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466QPP5SB2Q%2F20260307%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260307T140801Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCTmGUgYfW7nW87l89YqcYel4b6B%2FqNgMdUC54%2BXbYzzQIhAKK87W5PaemRg%2BVi8E33Ct0g7euqLT11ShjPJYZEyZyFKogECP3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgxT0RBN0z50bBlXaQkq3AMDiq83hVrslBIMOjmGTmqtL3EZNhoBsnpF7d0ZK4VY2ld7tTHZWYIYjoxEDPTa5vezOPGRMDS9qmXyirruChA02tiTi4mlP6AMLFdbMy7oEdUHrq15I%2BzTUM3UXLSR5wz9ouLT6iT0gjEGy89LPh3XK3W%2BAQvFwppNRE%2BuYitffryOOWcgML1MXBLwfd%2FNXHMPGDbRETTc7dt71aRyWz0mI4bMhwtqxfMg0byxJ52HLerxyFVWPA04vk4HlHypmFV49g2PobHuDKHaHhMQ6DkLafahM9nQ2Yca5vyEN2LuUimraOZo9SUIUF%2FHw9fK7Hb1KqFkKANOEZgi6Gr%2FV5TWRCHXT8NSAOSTRqWu7Dt1ERKVqquy64Hy6YYgYhWcoruI8uE%2B63nw%2FBv3qJJXO3QGYRYEN%2FaK5dWpFBBhsxZOvnYU%2BM%2FQzNjgHiOQptMQmL1Ri17834IyY4K7WCSsK%2BJ0qrNoIsdS5YjbHg53Jyj%2FhGwZInUuazDtQBZFdt7K23hu0cQObJX3rYmnvVpSVIyEtXIFt611ic%2BNNTiGah04P344WTXfcunbzwquMIOnBO6tVmr5eFbtKmVfml74RA79mPfFUYH%2FHH7WDhGk2%2F3UOn%2BMggKwgjknQiIapjCLq7DNBjqkATUhg8TFwD5heaulaIqovBCGu9nCwfxCakbYAylYei3u71V25G6gV%2BYmJqgmV3LWTyY0y6EcNqK46Vx%2FSwiYtGEoLUNPy7iapRuOdZ%2FIwXKyFKnFe9AcHiF6BRqNbmO8YdG8Q5eqXiU%2FETR%2BbdH2qsy402dA%2FFcTRKSHNhXqa82ygW0vQ1xT6M%2Bs5yj%2BcJsAJPqJbeefDxiUEzMBqJyOJoXUVg1d&X-Amz-Signature=b9c8fe868b2a87d193dab6b5e9bbbad2870d6d91f64c8cc641c550e295895459&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/c17afbee-3fc4-4d4a-830d-4fc098959a5e/qxwioqacqowb1.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=7de754f9aa20832feaacd982e56724f8fc3e3080f96b062b2e2a1391c9811fbe&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
     },
     {
       "id": "cc24a0a3-4f2a-4c8f-b3e1-9300977c4ab6",
       "title": "2024 인프랩 회고",
       "slug": "cc24a0a3-4f2a-4c8f-b3e1-9300977c4ab6",
-      "description": "",
+      "description": "인프랩 FE 과제 전형에 도전하고 탈락한 뒤, 부족한 점을 돌아보며 다시 성장하기로 다짐한 회고예요.",
       "publishedAt": "2024-07-31",
       "tags": [
         "회고"
       ],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_8.png"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_8.png"
     },
     {
       "id": "a3702608-fc4f-48a2-9010-c9a7b4b0f659",
       "title": "Econovation Recruit",
       "slug": "a3702608-fc4f-48a2-9010-c9a7b4b0f659",
-      "description": "",
+      "description": "Econovation 동아리 신입모집 웹을 Next.js로 개발하면서 겪은 보안, 칸반보드, 백업 문제와 사용자 피드백 경험을 정리했어요.",
       "publishedAt": "2024-07-30",
       "tags": [
         "Next.js",
         "React"
       ],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_2.png"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_2.png"
     },
     {
       "id": "25bc67cd-f69a-4266-a3b7-4bab91e995e9",
       "title": "Extended I/O 2024 인천/송도",
       "slug": "25bc67cd-f69a-4266-a3b7-4bab91e995e9",
-      "description": "",
+      "description": "인천 송도에서 열린 Extended I/O 2024 컨퍼런스에서 들은 모던 웹 프레임워크, 사수 없이 성장하기 등의 세션을 정리했어요.",
       "publishedAt": "2024-07-29",
       "tags": [],
-      "coverImage": "https://www.notion.so/images/page-cover/gradients_3.png"
+      "coverImage": "https://app.notion.com/images/page-cover/gradients_3.png"
     },
     {
       "id": "d973a7b4-ac8c-465f-bf23-75aa19824068",
       "title": "정글 6기 2주차 회고",
       "slug": "d973a7b4-ac8c-465f-bf23-75aa19824068",
-      "description": "",
+      "description": "비선형 알고리즘 공부와 프론트엔드 개발자로서의 새로운 정체성을 고민한 정글 2주차 회고예요.",
       "publishedAt": "2024-07-28",
       "tags": [
         "회고"
       ],
-      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9799913d-5c0e-41be-bcc3-33e979c95082/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466QPP5SB2Q%2F20260307%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260307T140801Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCTmGUgYfW7nW87l89YqcYel4b6B%2FqNgMdUC54%2BXbYzzQIhAKK87W5PaemRg%2BVi8E33Ct0g7euqLT11ShjPJYZEyZyFKogECP3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgxT0RBN0z50bBlXaQkq3AMDiq83hVrslBIMOjmGTmqtL3EZNhoBsnpF7d0ZK4VY2ld7tTHZWYIYjoxEDPTa5vezOPGRMDS9qmXyirruChA02tiTi4mlP6AMLFdbMy7oEdUHrq15I%2BzTUM3UXLSR5wz9ouLT6iT0gjEGy89LPh3XK3W%2BAQvFwppNRE%2BuYitffryOOWcgML1MXBLwfd%2FNXHMPGDbRETTc7dt71aRyWz0mI4bMhwtqxfMg0byxJ52HLerxyFVWPA04vk4HlHypmFV49g2PobHuDKHaHhMQ6DkLafahM9nQ2Yca5vyEN2LuUimraOZo9SUIUF%2FHw9fK7Hb1KqFkKANOEZgi6Gr%2FV5TWRCHXT8NSAOSTRqWu7Dt1ERKVqquy64Hy6YYgYhWcoruI8uE%2B63nw%2FBv3qJJXO3QGYRYEN%2FaK5dWpFBBhsxZOvnYU%2BM%2FQzNjgHiOQptMQmL1Ri17834IyY4K7WCSsK%2BJ0qrNoIsdS5YjbHg53Jyj%2FhGwZInUuazDtQBZFdt7K23hu0cQObJX3rYmnvVpSVIyEtXIFt611ic%2BNNTiGah04P344WTXfcunbzwquMIOnBO6tVmr5eFbtKmVfml74RA79mPfFUYH%2FHH7WDhGk2%2F3UOn%2BMggKwgjknQiIapjCLq7DNBjqkATUhg8TFwD5heaulaIqovBCGu9nCwfxCakbYAylYei3u71V25G6gV%2BYmJqgmV3LWTyY0y6EcNqK46Vx%2FSwiYtGEoLUNPy7iapRuOdZ%2FIwXKyFKnFe9AcHiF6BRqNbmO8YdG8Q5eqXiU%2FETR%2BbdH2qsy402dA%2FFcTRKSHNhXqa82ygW0vQ1xT6M%2Bs5yj%2BcJsAJPqJbeefDxiUEzMBqJyOJoXUVg1d&X-Amz-Signature=d089dcbca5737f6fdf31fffaa2dae9c857bed38f3b4a6c3b70b47506e1f55353&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9799913d-5c0e-41be-bcc3-33e979c95082/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=838ed3be036fb6d5f232477e860cd5043ac7d78fafc40539d9053e2f5c775540&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
     },
     {
       "id": "08083aa3-d523-4711-a1bf-6217a4f7c15f",
       "title": "정글 6기 1주차 회고",
       "slug": "08083aa3-d523-4711-a1bf-6217a4f7c15f",
-      "description": "",
+      "description": "장병규 의장님과의 커피챗에서 나눈 협업, 정체성, 성장에 대한 이야기를 담은 정글 1주차 회고예요.",
       "publishedAt": "2024-07-27",
       "tags": [
         "회고"
       ],
-      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9799913d-5c0e-41be-bcc3-33e979c95082/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB466QPP5SB2Q%2F20260307%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20260307T140801Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDQaCXVzLXdlc3QtMiJIMEYCIQCTmGUgYfW7nW87l89YqcYel4b6B%2FqNgMdUC54%2BXbYzzQIhAKK87W5PaemRg%2BVi8E33Ct0g7euqLT11ShjPJYZEyZyFKogECP3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjM3NDIzMTgzODA1IgxT0RBN0z50bBlXaQkq3AMDiq83hVrslBIMOjmGTmqtL3EZNhoBsnpF7d0ZK4VY2ld7tTHZWYIYjoxEDPTa5vezOPGRMDS9qmXyirruChA02tiTi4mlP6AMLFdbMy7oEdUHrq15I%2BzTUM3UXLSR5wz9ouLT6iT0gjEGy89LPh3XK3W%2BAQvFwppNRE%2BuYitffryOOWcgML1MXBLwfd%2FNXHMPGDbRETTc7dt71aRyWz0mI4bMhwtqxfMg0byxJ52HLerxyFVWPA04vk4HlHypmFV49g2PobHuDKHaHhMQ6DkLafahM9nQ2Yca5vyEN2LuUimraOZo9SUIUF%2FHw9fK7Hb1KqFkKANOEZgi6Gr%2FV5TWRCHXT8NSAOSTRqWu7Dt1ERKVqquy64Hy6YYgYhWcoruI8uE%2B63nw%2FBv3qJJXO3QGYRYEN%2FaK5dWpFBBhsxZOvnYU%2BM%2FQzNjgHiOQptMQmL1Ri17834IyY4K7WCSsK%2BJ0qrNoIsdS5YjbHg53Jyj%2FhGwZInUuazDtQBZFdt7K23hu0cQObJX3rYmnvVpSVIyEtXIFt611ic%2BNNTiGah04P344WTXfcunbzwquMIOnBO6tVmr5eFbtKmVfml74RA79mPfFUYH%2FHH7WDhGk2%2F3UOn%2BMggKwgjknQiIapjCLq7DNBjqkATUhg8TFwD5heaulaIqovBCGu9nCwfxCakbYAylYei3u71V25G6gV%2BYmJqgmV3LWTyY0y6EcNqK46Vx%2FSwiYtGEoLUNPy7iapRuOdZ%2FIwXKyFKnFe9AcHiF6BRqNbmO8YdG8Q5eqXiU%2FETR%2BbdH2qsy402dA%2FFcTRKSHNhXqa82ygW0vQ1xT6M%2Bs5yj%2BcJsAJPqJbeefDxiUEzMBqJyOJoXUVg1d&X-Amz-Signature=d089dcbca5737f6fdf31fffaa2dae9c857bed38f3b4a6c3b70b47506e1f55353&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+      "coverImage": "https://prod-files-secure.s3.us-west-2.amazonaws.com/52eb2cf7-d135-47dc-9439-bac44b0f8bd2/9799913d-5c0e-41be-bcc3-33e979c95082/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB46626CX4BAY%2F20261003%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261003T075858Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEN%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLXdlc3QtMiJGMEQCICl5XSV2MOuP%2BqqjNzWYl%2BNkF4uHX8id6snAJNbszjTAAiA8MPlo1HcxDgkvuR8hyU5ZymjfMECCFr8%2BZ4h6avNH5iqIBAin%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDYzNzQyMzE4MzgwNSIMKV50t1zwnTVF2WulKtwDNnQ%2ByLUCXGjHGzut7tS6Mt3eQR8bZ3x4VWRXDOfHFOvHfcUUSpPS7tOocag2Ue62UxTsIeCYuVWrKf5zQRqb94IwgFz9Xq4KTC2ePOyPGJVtj%2BGst5PGBvMkRqaFXacHiaivVQi8%2B49o%2B%2Bch5bFH8t0DdBeJiZd571R939EB4%2FxhhDNtM1nEoeVMWZOyVpaZ3K31PkeRQnPA94mxlpGrhXEB%2BtfxTci0KFdpJHjqFsqAiAaydfYDYe8BhImsyXbCK6LQP7s3hMwEuBAaXFdYsDiyX7G2FR3abgkN2BzwF1SFzUJvoSz3rmqSeALWK7tJWu8dRHNK%2FrwNAHhgkX%2FVuW1wY75u%2F17GGpRq5528SBP4IATFQQ8LPszb6j8zhlVjKUl3VY06mInu0WF92crlbGrDI99m9iTJCSOEGSTAlTbZOjefpPgFYt%2Fj1vBAxWKOyWqzs0wTH1jAPCHCAJwn3N2JA6fEwmDZ0HhT%2BisJd4zahRjJC3a2IWFmTKCWbDJWVwAfMMynS3v5w2zCon4iK9Ck%2Byp7aTZOSqpiPlMINvhZK4%2F4N7x2nFb9gh5AtcfDAq0k4F5Ge%2B%2F5gOC%2BGvM%2Fk1XJTGvVRsOAlfbQZi4xBkHg4zv3jH6I5mQ2CWUwkcOC1gY6pgGOKS8vO%2FSU3R5yJxDldzmwfyXiLLwpHCXm%2B%2BZgzDHmEhHERuSnNI%2FxB5V0AdrafCmuVUoaX67hT62ERLVA0qZh1tc5he9sZHIHL6WWm%2FtlJ7v7TvTPZ2eSPNwg74BYTOyRGYAZ%2Fg9Bar%2BsmEgge3xMBOQGXsR745ole0xVcM%2BacJGlYS%2FrkSG1xG83VdjJVwCnCdYViSmw3Nt09AFqjQ%2BYZw5s1TMP&X-Amz-Signature=838ed3be036fb6d5f232477e860cd5043ac7d78fafc40539d9053e2f5c775540&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
     }
   ],
-  "lastUpdated": "2026-03-07T14:08:01.454Z"
+  "lastUpdated": "2026-10-03T07:58:58.424Z"
 }

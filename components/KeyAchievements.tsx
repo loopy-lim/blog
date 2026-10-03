@@ -1,55 +1,37 @@
-'use client'
-
-import { resume } from "../lib/data";
-import { motion } from "framer-motion";
+import { resume } from "@/lib/data";
+import { DotCluster } from "./ui/DotCluster";
 
 export function KeyAchievements() {
   return (
-    <section className="py-24 sm:py-32 border-y border-border/40 bg-black/[0.01]">
-      <div className="container mx-auto px-6 lg:px-8 max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
+    <section
+      className="border-border bg-surface-alt border-y py-10 sm:py-12"
+      aria-labelledby="results-heading"
+    >
+      <div className="page-width">
+        <h2
+          id="results-heading"
+          className="mb-8 flex items-center gap-3 text-lg font-bold"
         >
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            Impact
-          </h2>
-          <div className="mt-4 h-1 w-12 bg-accent" />
-        </motion.div>
-
-        <div className="grid gap-6 sm:grid-cols-3">
-          {resume.keyAchievements.map((achievement, idx) => (
-            <motion.div
+          <DotCluster />
+          확인한 변화
+        </h2>
+        <div className="grid gap-8 sm:grid-cols-3 sm:gap-0">
+          {resume.keyAchievements.map((achievement) => (
+            <div
               key={achievement.title}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05 }}
-              className="group relative flex flex-col p-8 rounded-2xl border border-border/50 bg-white shadow-sm transition-all hover:border-accent/40"
+              className="border-border border-t pt-6 sm:border-t-0 sm:border-l sm:px-6 sm:pt-0 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0"
             >
-              <div className="mb-10 flex flex-col gap-1">
-                <p className="text-[11px] font-bold text-accent uppercase tracking-[0.2em] mb-2">
-                  {achievement.tool}
-                </p>
-                <h3 className="text-xl font-bold text-foreground tracking-tight break-keep">
-                  {achievement.title}
-                </h3>
-              </div>
-
-              <div className="mb-10 flex items-baseline gap-3">
-                <span className="text-[14px] font-medium text-muted/40 line-through decoration-muted/20">{achievement.before}</span>
-                <span className="text-accent/20">→</span>
-                <span className="text-[32px] font-bold text-foreground tabular-nums tracking-tighter">
-                  {achievement.after}
-                </span>
-              </div>
-
-              <p className="text-[14px] text-muted leading-relaxed font-medium break-keep">
+              <p className="text-muted mb-3 text-xs">{achievement.title}</p>
+              <p className="text-3xl font-bold tracking-tight tabular-nums">
+                {achievement.after}
+              </p>
+              <p className="text-accent mt-2 text-xs">
+                {achievement.before} · {achievement.metric}
+              </p>
+              <p className="text-muted mt-4 text-sm leading-relaxed">
                 {achievement.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

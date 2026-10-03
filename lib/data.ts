@@ -1,353 +1,322 @@
+export interface CaseStudy {
+  id: string;
+  company: string;
+  name: string;
+  summary: string;
+  period: string;
+  role: string;
+  tech: string[];
+  problem: string;
+  approach: string[];
+  solution: string[];
+  results: Array<
+    | { label: string; before: string; after: string }
+    | { label: string; value: string }
+  >;
+  learnings: string;
+  links?: { demo?: string; blog?: string };
+}
+
+// Keep the public summary aligned with the supplied portfolio and article body.
+export const postDescriptionOverrides: Record<string, string> = {
+  "node-to-bun-cicd-pipeline-optimization":
+    "Bun 전환과 Docker 캐시 전략으로 CI/CD 실행 시간을 13분에서 6분 39초로 줄인 과정과 검증 기준을 정리했습니다.",
+};
+
+// Content adapted from the resume and portfolio supplied on 2026-10-03.
 export const resume = {
   basics: {
     name: "임채승",
-    label: "Frontend Developer",
+    label: "개발자",
     email: "cotmd6203@naver.com",
-    phone: "010-2752-6203",
-    url: "https://blog.ll3.kr",
     github: "https://github.com/loopy-lim",
-    shortSummary: "데이터로 병목을 찾고, 프론트엔드로 성과를 만든 개발자",
-    summary:
-      '"왜 여기서 이탈하는가?"를 지표로 찾고, 프론트엔드로 해결합니다. 문제를 재현하고 전/후 수치로 검증하는 사이클을 반복하며, 스펙을 먼저 정리해 리워크를 줄이는 방식으로 일합니다.',
-    about: [
-      "프론트엔드 개발자로서 제 역할은 사용자 경험을 개선하는 것이라고 믿습니다. 하지만 어떤 문제를 풀어야 할지, 그 문제가 정말 중요한지 알기 위해서는 데이터가 필요했습니다. 그래서 저는 사용자 행동을 추적하는 이벤트 트래킹 시스템을 구축하고, Amplitude를 통해 병목 지점을 찾아 개선해 왔습니다.",
-      "세븐픽쳐스에서는 온보딩 퍼널의 전환율이 10% 미만인 문제를 발견하고, 전체 흐름을 재설계해 20% 이상으로 개선했습니다. 또한 화상 인터뷰 시스템을 7일 만에 0에서 1까지 설계·개발·배포해 실제 서비스에 적용했습니다.",
-      "Flutter 앱에서는 이미지 로딩으로 인한 OOM 문제를 해결하기 위해 다운샘플링과 LRU 캐시 전략을 적용해 메모리 사용량을 53% 줄였고(1.5GB → 700MB), 저사양 기기에서도 크래시 없이 안정적으로 동작하도록 만들었습니다.",
-      "기술적 성과뿐만 아니라 개발 문화 개선에도 관심이 많습니다. Node.js에서 Bun으로 전환해 CI/CD 시간을 49% 단축했고, Bloc 패턴에서 CachedQuery로 아키텍처를 전환해 상태 관리 복잡도를 낮췄습니다. 앞으로도 데이터 기반으로 문제를 정의하고, 프론트엔드 기술로 실질적인 비즈니스 임팩트를 만드는 개발자로 성장하고 싶습니다.",
-    ],
+    shortSummary: "복잡한 상태를, 명확한 사용자 경험으로",
+    summary: "상태와 실패 조건을 나누고, 실제 환경에서 결과를 확인합니다.",
+    about:
+      "React·TypeScript와 Next.js, Flutter 환경에서 복잡한 비즈니스 요구사항을 제품 UI의 상태와 사용자 흐름으로 구조화해 왔습니다. 문제 조건을 재현해 원인을 나누고, 구현 뒤 같은 기기와 빌드·배포 경로에서 결과를 확인합니다.",
   },
+  principles: [
+    {
+      title: "화면과 행동을 먼저 정합니다",
+      description:
+        "서버 상태를 화면에 그대로 옮기기보다, 상태마다 보여줄 화면과 허용할 행동을 나눕니다. 실패 이후 사용자가 무엇을 할 수 있는지까지 구현 기준으로 정리합니다.",
+      evidence:
+        "당근 신규 상품에서 이용·결제 상태를 UI 행동으로 나누고, 구매 가능 확인부터 환불·마감까지 약 10단계의 실패 지점을 정의했습니다.",
+    },
+    {
+      title: "문제가 난 조건을 재현합니다",
+      description:
+        "같은 기기와 행동 순서, 동일한 빌드 경로에서 로그와 수치를 비교합니다. 환경이 달라져 원인과 수정 효과가 섞이지 않도록 확인 조건을 고정합니다.",
+      evidence:
+        "Flutter OOM은 Crashlytics와 DevTools로 같은 기기에서 비교했고, Next.js SDK 빌드는 GitHub Issue와 빌드 성공 기록으로 확인했습니다.",
+    },
+    {
+      title: "실제 배포까지 확인합니다",
+      description:
+        "로컬에서 코드가 통과한 시점으로 완료를 판단하지 않습니다. 반복 검사를 도구에 옮기고 테스트 결과, 배포 상태와 운영팀 피드백을 함께 확인합니다.",
+      evidence:
+        "Bun 전환은 pre-merge 테스트와 CI/CD 실행 시간으로, oxlint·oxfmt 전환은 기본 브랜치 반영으로 완료를 확인했습니다.",
+    },
+  ],
   skills: {
-    main: [
-      "React (useSyncExternalStore, 커스텀 훅 설계, 렌더링 최적화)",
-      "TypeScript (Generic/Interface 활용, any 지양)",
-      "Next.js (App Router)",
-      "TanStack Query",
-      "Zustand",
-      "Tailwind CSS",
+    main: ["React", "TypeScript", "Next.js", "Flutter", "GraphQL / Relay"],
+    experienced: [
+      "제품 상태 모델링",
+      "Server Actions / Result",
+      "다운샘플링 / LRU 캐시",
+      "결제·이벤트 실패 흐름",
     ],
-    experienced: ["Flutter/Dart", "WebRTC", "Yjs (CRDT)", "Socket.io"],
-    tooling: ["Amplitude", "Lighthouse", "DevTools/Crashlytics"],
-    deploy: ["Docker", "Nginx", "AWS EC2", "GitHub Actions"],
+    tooling: [
+      "Crashlytics",
+      "Flutter DevTools",
+      "GitHub Issue",
+      "oxlint / oxfmt",
+    ],
+    deploy: ["Bun", "Docker", "GitHub Actions", "PM2"],
   },
   keyAchievements: [
     {
-      title: "온보딩 퍼널 재설계",
-      before: "10% 미만",
-      after: "20% 이상",
-      metric: "전환율 2배+",
-      tool: "Amplitude",
-      description: "퍼널 데이터에서 드롭오프 구간을 식별하고, 흐름의 순서를 재설계",
+      title: "배포 피드백 단축",
+      before: "13분",
+      after: "6분 39초",
+      metric: "약 49% 단축",
+      tool: "CI/CD · Bun",
+      description:
+        "운영 중인 네 프로젝트를 점진적으로 전환하고 pre-merge 검사를 추가했습니다. 같은 적용 범위의 배포 후 장애는 0건이었습니다.",
     },
     {
-      title: "신입모집 시스템 SSR 전환",
-      before: "SEO 62, LCP 3.2s",
-      after: "SEO 95, LCP 1.4s",
-      metric: "56%↓",
-      tool: "Lighthouse",
-      description: "CSR → SSR/SSG 전환으로 검색 노출과 초기 로딩 개선",
-    },
-    {
-      title: "Flutter OOM 해결",
+      title: "Flutter 메모리 개선",
       before: "1.5GB",
       after: "700MB",
-      metric: "53%↓",
-      tool: "DevTools/Crashlytics",
-      description: "다운샘플링 + LRU 캐시 정책으로 저사양 기기 크래시 해결",
+      metric: "약 53% 감소",
+      tool: "Flutter · DevTools",
+      description:
+        "같은 저사양 기기에서 이미지 캐시 누적을 재현하고, 다운샘플링·LRU 캐시·임계치 정리로 OOM 크래시를 해소했습니다.",
+    },
+    {
+      title: "화상 인터뷰 출시",
+      before: "0 → 1",
+      after: "14일",
+      metric: "구현부터 배포까지",
+      tool: "Next.js · Result",
+      description:
+        "UI·API·에러 케이스를 먼저 정리한 뒤 기능 구현부터 배포까지 담당했습니다. 운영팀 피드백으로 반복 업무 절감을 확인했습니다.",
     },
   ],
   experience: [
     {
-      company: "세븐픽쳐스 (Seven Pictures)",
-      position: "Software Engineer",
-      period: "2025.08 - 2026.03",
+      company: "당근",
+      position: "Frontend Engineer Intern",
+      period: "2026.05 - 2026.08",
       description:
-        "커뮤니티 매칭 서비스 '동행'의 모바일 앱(Flutter) · 웹 어드민 개발 및 성능/지표 개선 담당",
+        "신규 상품의 상태와 사용자 흐름, 엔터프라이즈 운영 내역과 Frontend 개발 도구 전환에 참여했습니다.",
       highlights: [
-        "**온보딩 퍼널 구조 재설계**: Amplitude 퍼널로 최대 이탈 구간(프로필 작성)을 특정하고, 가설별 순차 실험(입력 축소 → 퍼널 순서 재설계)을 거쳐 간이 프로필 → 예약 흐름으로 재구성 + 비슷한 프로필/위치 기반 추천을 추가 → 전환율 10% 미만 → 20%+ 개선",
-        "**화상 인터뷰 시스템 0→1 설계·개발·배포**: 스펙(UI·API·에러케이스)을 먼저 문서화하고, Server Actions + Result 패턴으로 성공/실패 흐름을 일원화해 14일 만에 런칭, 운영 중인 외부 화상툴 대비 피드백 연동 효율성 대폭 개선",
-        "**Flutter OOM 해결**: Crashlytics/DevTools로 원인을 특정(원본 해상도 캐시 누적)하고, 다운샘플링 + LRU 캐시 정책 + 임계치 기반 정리를 적용 → 메모리 1.5GB → 700MB (53%↓), 저사양 기기 OOM 해결",
-        "**Amplitude 이벤트 트래킹 체계 설계**: 발제/투표·결제·리드소스·앱 설치 등 전사 데이터 계측 커버리지 확장 → 온보딩 퍼널 분석 등 데이터 기반 의사결정의 기반 마련",
-        "**Node → Bun 프로젝트메니져 전환**: backend·어드민 등 다수 프로젝트를 Bun으로 전환하여 CI/CD 49% 단축(13분 → 4분대), 호환성 검증·API 정합성 테스트·pre-merge 파이프라인 구축으로 배포 후 장애 0건 유지",
-        "**Bloc → CachedQuery 아키텍처 전환**: Bloc의 이벤트·상태·리포지토리 3계층 구조가 기능 추가마다 보일러플레이트를 증가시키는 문제 식별 → React Query의 선언적 패턴을 Flutter에 도입, 캐시 키 기반 구조로 단순화 + staleTime/캐시 무효화 전략 설계로 불필요한 API 호출 감소 → 36개 전체 전환 완료",
-        "**협업/문화**: PR 리뷰·코드 컨벤션 공유로 팀 코드 품질 유지, 운영팀과 주간 데모 기반 피드백 루프 운영, RemoteConfig 기반 실험 인프라를 구축해 데이터 드리븐 의사결정 문화 기여",
+        "신규 상품의 이용·결제·진행률·공개·환불·마감 조건을 화면 상태와 행동 가능 여부로 나눠 React·TypeScript·GraphQL/Relay 구현에 반영했습니다.",
+        "구매 가능 확인부터 환불·마감까지 약 10단계 퍼널을 정의하고, 성공·실패 지표의 누락 위험과 오류 유형을 나눠 이벤트 요구사항과 검증 포인트를 남겼습니다.",
+        "엔터프라이즈 내역을 예산 추가·회수·사용으로 나누고 월 단위 조회, 지점 선택, 페이지네이션과 예외 기준을 정리했습니다. 구현·배포에 참여하고 실제 진입 경로와 확인 방법을 팀에 공유했습니다.",
+        "복수 Frontend 프로젝트의 lint·format을 ESLint·Prettier에서 oxlint·oxfmt로 전환했습니다. 로컬·CI 검사 차이와 포맷 기준을 정리하고 기본 브랜치에 반영했습니다.",
       ],
     },
     {
-      company: "버즈빌 (Buzzvil)",
+      company: "세븐픽쳐스",
+      position: "Software Engineer",
+      period: "2025.08 - 2026.03",
+      description:
+        "제품 개발과 성능 문제 재현, CI/CD 개선, 화상 인터뷰 서비스의 구현·배포를 담당했습니다.",
+      highlights: [
+        "npm/yarn에서 Bun으로 점진 전환하고 Docker 3-stage 병렬 빌드·캐시와 pre-merge 테스트를 적용했습니다. GitHub Actions 실행 시간을 13분에서 6분 39초로 줄였고, 같은 전환 범위의 배포 후 장애 0건을 확인했습니다.",
+        "외부 화상 도구와 피드백을 연결하던 반복 업무를 줄이기 위해 Next.js 인터뷰 서비스를 구현부터 배포까지 담당했습니다. Server Actions + Result로 오류 흐름을 일원화하고 착수 후 14일에 출시했습니다.",
+        "저사양 기기의 Flutter OOM을 같은 기기·시나리오에서 재현했습니다. 이미지 다운샘플링·LRU 캐시·임계치 선제 정리로 앱 메모리를 1.5GB에서 700MB로 낮추고 OOM 크래시 해소를 확인했습니다.",
+      ],
+    },
+    {
+      company: "버즈빌",
       position: "Frontend Intern",
       period: "2025.01 - 2025.04",
       description:
-        "네이티브 앱 전용 광고 SDK의 웹 환경 확장 담당 — 신규 매체 유형(웹) 지원으로 제품 커버리지 확대",
+        "Next.js 15의 SDK 번들 실패 원인을 추적하고 빌드·배포 차단을 해소했습니다.",
       highlights: [
-        "**[문제] iOS 13 Safari에서 SDK 로드 실패**: ES6+ 문법이 구형 WebKit 엔진에서 미지원",
-        "**[탐색] 실기기 디버깅으로 문법 호환성 원인 특정**: Polyfill 범위·Babel 타겟 조합별 번들 사이즈/호환성 트레이드오프 비교",
-        "**[해결] Polyfill + Babel 타겟 정밀 조정**: 구형 Safari 정상 로드 확보, 번들 사이즈 영향 최소화",
-        "**[문제] Next.js 15 Turbopack 도입 시 번들 실패**: 배포 파이프라인 차단",
-        "**[해결] GitHub Issue 추적으로 원인 확인**: Webpack 폴백 구성으로 빌드·배포 안정화, 팀 내 대응 가이드 공유",
+        "Turbopack에서 SDK 번들이 실패하는 원인을 GitHub Issue로 추적했습니다.",
+        "Webpack 폴백 구성을 적용한 뒤 빌드 성공 기록으로 배포 차단 해소를 확인했습니다.",
       ],
     },
   ],
   caseStudies: [
-    // Seven Pictures
     {
-      company: "세븐픽쳐스",
-      name: "온보딩 퍼널 재설계",
-      summary: "신규 사용자 전환율 10% 미만 → 20% 이상",
-      period: "2025.08 - 2026.03",
-      role: "Software Engineer",
-      tech: ["Flutter", "Dart", "Amplitude"],
-      problem: "신규 가입 후 첫 동행 예약까지의 전환율이 10% 미만으로, 대다수 사용자가 중간에 이탈",
+      id: "product-state",
+      company: "당근",
+      name: "신규 상품 상태 모델링",
+      summary: "화면·CTA·이벤트가 같은 상태를 읽도록",
+      period: "2026.05 - 2026.08",
+      role: "Frontend Engineer Intern",
+      tech: ["React", "TypeScript", "GraphQL / Relay"],
+      problem:
+        "기존 상품과 결제·이용 상태가 달라 UI와 로직을 그대로 재사용할 수 없었습니다. 상태가 섞이면 잘못된 CTA, 결제 승인 상태 오판과 이벤트 누락이 함께 발생할 수 있었습니다.",
       approach: [
-        "Amplitude 퍼널 분석으로 가입→프로필→인터뷰→예약 각 단계별 이탈률을 정량 확인 → 프로필 작성 단계가 최대 드롭오프 구간",
-        "사용자 입장에서 '아직 서비스 가치를 체감하기 전에 정보 입력을 과도하게 요구'하는 구조가 문제",
-        "가설 검증: 입력 필드 축소만 적용(미미한 개선) → 퍼널 순서 자체를 재설계하여 '가치 체감 → 정보 입력' 흐름으로 전환",
+        "서버 값을 렌더링 조건문에 직접 연결하기보다 도메인 상태에서 화면 상태·행동 가능 여부로 이어지는 계약을 먼저 정리했습니다.",
+        "이용권·결제·진행률·공개·환불·마감 조건을 분리하고, 결제를 준비·결제창·승인·활성화 단계로 나눴습니다.",
       ],
       solution: [
-        "퍼널 순서 재설계: 간이 프로필(최소 정보)만 먼저 받고, 상세 프로필은 서비스 경험 이후로 이동",
-        "비슷한 프로필 보여주기: 가입 직후 '나와 비슷한 사람들'을 노출해 서비스 가치를 먼저 체감하도록 유도",
-        "현재 위치 기반 추천: 첫 화면에서 근처 동행을 보여줘 탐색 허들을 최소화",
+        "GraphQL/Relay 기반 구현 참여 범위에서 React·TypeScript로 화면 상태와 CTA 규칙을 반영했습니다.",
+        "약 10단계 퍼널의 실패 위치·오류 유형을 나눠 이벤트 요구사항과 검증 포인트를 남겼습니다. 성공·실패·취소 지표의 누락 위험도 함께 확인했습니다.",
       ],
       results: [
-        { label: "전환율", before: "10% 미만", after: "20% 이상" },
+        { label: "퍼널", value: "약 10단계" },
+        { label: "결과", value: "예외 화면 기준 정립" },
       ],
-      learnings: "기능 추가보다 '흐름의 순서'를 바꾸는 것이 전환율에 더 큰 영향을 줄 수 있다",
+      learnings:
+        "상태는 렌더링 분기에서 끝나지 않습니다. CTA와 실패 대응, 분석 이벤트가 같은 도메인 계약을 읽어야 운영에서 원인을 추적할 수 있습니다.",
     },
     {
+      id: "cicd",
+      company: "세븐픽쳐스",
+      name: "Bun·CI/CD 전환",
+      summary: "운영 중인 네 프로젝트를 점진적으로 전환",
+      period: "2026.02",
+      role: "Software Engineer",
+      tech: ["Bun", "Docker", "GitHub Actions"],
+      problem:
+        "CI/CD 실행에 13분이 걸려 작은 변경도 배포 결과를 확인하는 비용이 컸습니다. 운영 중인 네 프로젝트의 호환성과 배포 안정성을 함께 지켜야 했습니다.",
+      approach: [
+        "Bun 벤치마크와 프로젝트별 호환성을 확인한 뒤 점진적 전환을 선택했습니다.",
+        "설치·이미지 빌드·배포 단계를 나눠 병목과 실패 범위를 좁혔습니다.",
+      ],
+      solution: [
+        "npm/yarn을 Bun으로 전환하고 Docker 3-stage 병렬 빌드와 캐시 레이어 재사용을 적용했습니다.",
+        "GCloud Action을 갱신하고 GitHub Actions에 pre-merge 테스트를 추가해 실행 시간과 배포 상태를 함께 확인했습니다.",
+      ],
+      results: [
+        { label: "실행 시간", before: "13분", after: "6분 39초" },
+        { label: "단축률", value: "약 49%" },
+        { label: "해당 전환 범위의 배포 후 장애", value: "0건" },
+      ],
+      learnings:
+        "속도 개선과 호환성 확인을 같은 완료 조건으로 묶었습니다. 프로젝트별로 바꾸며 실패 범위를 작게 유지했습니다.",
+      links: { blog: "/blog/node-to-bun-cicd-pipeline-optimization/" },
+    },
+    {
+      id: "flutter-oom",
+      company: "세븐픽쳐스",
+      name: "Flutter OOM 디버깅",
+      summary: "문제가 난 기기에서 다시 쌓이는 조건을 제한",
+      period: "2025.11",
+      role: "Software Engineer",
+      tech: ["Flutter", "Crashlytics", "DevTools", "LRU cache"],
+      problem:
+        "저사양 기기의 채팅방 진입 시 앱이 종료됐습니다. 일시적인 캐시 삭제로 끝내기보다 원본 이미지가 스크롤 중 누적되는 경로를 찾아야 했습니다.",
+      approach: [
+        "같은 기기와 행동 순서를 고정하고 Crashlytics 로그·반복 재현·DevTools 프로파일링을 대조했습니다.",
+        "입력 이미지 크기, 캐시 보존량과 정리 시점을 각각 제한하기로 했습니다.",
+      ],
+      solution: [
+        "표시 크기에 맞춘 이미지 다운샘플링, LRU 캐시 정책과 메모리 임계치 기반 선제 정리를 적용했습니다.",
+        "같은 조건에서 변경 전후 메모리를 비교하고, Crashlytics로 같은 흐름의 크래시가 다시 발생하는지 별도로 확인했습니다.",
+      ],
+      results: [
+        { label: "앱 메모리", before: "1.5GB", after: "700MB" },
+        { label: "감소율", value: "약 53%" },
+        { label: "저사양 기기", value: "OOM 크래시 해소" },
+      ],
+      learnings:
+        "캐시를 한 번 비우는 것보다 다시 쌓이는 조건을 제한하는 것이 중요했습니다. 수치 감소와 실제 크래시 해소를 나눠 확인했습니다.",
+      links: { blog: "/blog/flutter-oom-troubleshooting/" },
+    },
+    {
+      id: "interview",
       company: "세븐픽쳐스",
       name: "화상 인터뷰 시스템",
-      summary: "14일 런칭",
-      period: "2025.08 - 2026.03",
+      summary: "성공·실패 계약부터 14일 출시까지",
+      period: "2025.10 - 2025.12",
       role: "Software Engineer",
-      tech: ["Next.js", "Server Actions", "TypeScript", "PM2"],
-      problem: "외부 화상툴(Zoom/Meet) 기반 운영에서 피드백 연동이 번거로워 내재화 필요",
+      tech: ["Next.js", "Server Actions", "Result", "PM2"],
+      problem:
+        "외부 화상 도구와 인터뷰 피드백을 연결하는 반복 업무가 흩어져 있었습니다. 짧은 일정 안에 구현·배포와 운영팀이 사용할 실패 대응 경로를 갖춰야 했습니다.",
       approach: [
-        "인터뷰 1회가 끝날 때마다 발생하는 운영 플로우와 예외 케이스를 모두 나열",
-        "업무가 '툴 바깥'에서 수동으로 반복되는 구조 → 누락/지연/오류가 발생",
+        "UI·API·에러 케이스를 먼저 문서화하고 성공 결과와 실패 오류 형식을 정리했습니다.",
+        "Server Actions + Result 패턴으로 화면마다 흩어질 수 있는 오류 흐름을 일원화했습니다.",
       ],
       solution: [
-        "Next.js Server Actions: 별도 백엔드 서버 없이 빠르게 구현하고 타입 안정성 확보",
-        "Result(성공/실패) 기반으로 서버 처리 흐름을 명시해 에러 처리를 일원화",
-        "스펙 주도 개발: 페이지별 스펙 문서(UI 컴포넌트 구조, API, 에러 케이스)를 먼저 작성",
+        "Next.js로 기능을 구현하고 PM2로 배포했습니다. 로그·장애 대응·보안·알림·기기·네트워크 확인을 배포 후 체크리스트로 연결했습니다.",
+        "출시 후 인터뷰 편집·검사·합격 처리와 탈락자·중복 신청 취소 스케줄러까지 후속 업무의 자동화 범위를 넓혔습니다.",
       ],
       results: [
-        { label: "런칭 기간", value: "14일" },
+        { label: "구현부터 출시까지", value: "14일" },
+        { label: "확인 기준", value: "배포 상태·운영팀 피드백" },
       ],
-      learnings: "'스펙을 촘촘히' 잡으면 속도와 안정성을 동시에 얻는다(누락·리팩토링 감소)",
+      learnings:
+        "짧은 일정일수록 결과·오류 형식과 배포 확인을 하나의 완료 조건으로 묶어야 했습니다.",
     },
     {
-      company: "세븐픽쳐스",
-      name: "Flutter OOM 해결",
-      summary: "메모리 1.5GB → 700MB (53%↓)",
-      period: "2025.08 - 2026.03",
-      role: "Software Engineer",
-      tech: ["Flutter", "Dart", "Crashlytics", "DevTools"],
-      problem: "저사양 모바일 기기에서 채팅방 진입 시 앱 크래시(OOM)",
+      id: "enterprise",
+      company: "당근",
+      name: "엔터프라이즈 운영 내역",
+      summary: "개발·QA가 같은 예외 기준을 읽도록",
+      period: "2026.05 - 2026.08",
+      role: "Frontend Engineer Intern",
+      tech: ["React", "TypeScript"],
+      problem:
+        "본사 예산으로 운영되는 지점에서는 기존 사용 내역 화면을 그대로 재사용할 수 없었습니다.",
       approach: [
-        "Crashlytics로 OOM 확인 → DevTools 메모리 프로파일링 수행",
-        "동일 기기/동일 시나리오(채팅방 진입→스크롤)에서 크래시를 반복 재현",
-        "DevTools Memory Profiler로 힙 스냅샷 비교 → 원본 해상도 이미지가 캐시에서 해제되지 않고 스크롤 시 누적",
+        "내역을 예산 추가·회수·사용으로 나누고 월 단위 조회와 지점 선택을 함께 정리했습니다.",
       ],
       solution: [
-        "이미지 다운샘플링: 화면 표시 크기에 맞춰 리사이즈 후 캐싱",
-        "LRU 캐시 정책: 최대 캐시 크기 제한, 오래된 이미지 자동 해제",
-        "임계치 모니터링: 메모리 부족 시 캐시 선제적 정리",
+        "페이지네이션과 예외를 개발·QA가 같은 기준으로 읽도록 정리하고 구현·배포에 참여했습니다.",
+        "배포 후 실제 진입 경로와 확인 방법을 팀에 공유했습니다.",
       ],
-      results: [
-        { label: "메모리", before: "1.5GB", after: "700MB" },
-        { label: "개선율", value: "53%↓" },
-      ],
-      learnings: "메모리 문제는 재현→원인→검증 사이클로 접근해야 근본적으로 해결된다",
-      links: {
-        blog: "https://blog.ll3.kr/blog/",
-      },
+      results: [{ label: "완료 범위", value: "구현·배포 참여" }],
+      learnings:
+        "화면 조건뿐 아니라 팀이 같은 경로로 이슈를 재현할 수 있는 확인 방법을 남겼습니다.",
     },
     {
-      company: "세븐픽쳐스",
-      name: "Bloc → CachedQuery 아키텍처 전환",
-      summary: "보일러플레이트 3계층을 선언형 캐시 구조로 단순화",
-      period: "2025.08 - 2026.03",
-      role: "Software Engineer",
-      tech: ["Flutter", "Dart", "CachedQuery"],
-      problem: "Bloc의 이벤트·상태·리포지토리 3계층 구조가 기능 추가마다 보일러플레이트를 증가시키고, 캐시 전략 부재로 불필요한 API 호출 발생",
+      id: "frontend-tools",
+      company: "당근",
+      name: "Frontend 개발 도구 전환",
+      summary: "로컬·CI의 검사 기준을 함께 정리",
+      period: "2026.05 - 2026.08",
+      role: "Frontend Engineer Intern",
+      tech: ["oxlint", "oxfmt", "CI"],
+      problem:
+        "복수 Frontend 프로젝트의 검사 도구를 전환하며 로컬·CI 실행 차이와 포맷 기준을 함께 정리해야 했습니다.",
       approach: [
-        "기능 하나 추가 시 최소 4개 파일(Event/State/Bloc/Repository) 필요 → 개발 속도 저하 + 코드 가독성 하락",
-        "React Query의 캐시 키 기반 선언적 패턴이 같은 문제를 효과적으로 해결한 사례 참고",
-        "점진적 전환: Big-bang 리팩토링 대신 기능 단위로 점진 전환",
+        "기존 ESLint·Prettier 검사와 실행 시간·포맷 기준을 비교했습니다.",
       ],
       solution: [
-        "staleTime/캐시 무효화 전략 설계: 데이터 특성별 캐시 정책 분리로 불필요한 API 재요청 감소",
-        "점진적 마이그레이션: 기능 단위 전환으로 운영 리스크 최소화",
-        "Optimistic Update 패턴 도입: 사용자 인터랙션 즉시 반영 후 서버 동기화로 체감 속도 개선",
+        "lint·format을 oxlint·oxfmt로 전환하고 로컬·CI의 검사 차이를 정리했습니다.",
       ],
-      results: [
-        { label: "전환 완료", value: "36개" },
-      ],
-      learnings: "다른 생태계(React)의 검증된 패턴을 현재 스택(Flutter)에 맞게 차용하는 것이 효과적",
+      results: [{ label: "완료 확인", value: "기본 브랜치 반영" }],
+      learnings:
+        "도구를 설치한 시점이 아니라 실제 검사 경로와 기본 브랜치 반영을 확인한 시점을 완료로 판단했습니다.",
     },
-    // Buzzvil
     {
+      id: "sdk-build",
       company: "버즈빌",
-      name: "Web SDK 확장 & 호환성/빌드 안정화",
-      summary: "네이티브 앱 전용 광고 SDK를 웹으로 확장",
+      name: "Next.js 15 SDK 빌드 복구",
+      summary: "번들 실패 원인부터 배포 차단 해소까지",
       period: "2025.01 - 2025.04",
       role: "Frontend Intern",
-      tech: ["Next.js 15", "TypeScript", "Webpack", "Babel"],
-      problem: "네이티브 앱 전용 광고 SDK를 웹 환경으로 확장해 제품 커버리지 확대 필요",
+      tech: ["Next.js 15", "Turbopack", "Webpack"],
+      problem: "Turbopack에서 SDK 번들이 실패해 빌드와 배포가 차단됐습니다.",
       approach: [
-        "iOS 13 실기기에서 재현 → Safari 개발자 도구로 실패 지점 특정",
-        "GitHub Issue 추적으로 알려진 이슈 확인, 자체 우회 방안 탐색",
+        "GitHub Issue로 원인을 추적하고 빌드 경로에서 실패 조건을 확인했습니다.",
       ],
       solution: [
-        "iOS 13 Safari 호환성: Polyfill + Babel 타겟 정밀 조정으로 구형 Safari 정상 로드 확보",
-        "Next.js 15 Turbopack 이슈: Webpack 폴백 빌드 구성으로 안정화 + 팀 내 Turbopack 도입 가이드 공유",
+        "Webpack 폴백 구성을 적용하고 빌드 성공 기록으로 결과를 확인했습니다.",
       ],
-      results: [
-        { label: "iOS 13 Safari", value: "정상 로드" },
-        { label: "빌드/배포", value: "안정화" },
-      ],
-      learnings: "레거시 환경 호환은 '어디까지 지원할 것인가'의 트레이드오프 의사결정이 핵심",
+      results: [{ label: "결과", value: "빌드·배포 차단 해소" }],
+      learnings:
+        "도구의 도입 여부보다 실제 배포 경로에서 성공하는 조건을 확인하는 데 집중했습니다.",
     },
-    // Personal Projects
-    {
-      name: "CodeSync",
-      summary: "실시간 동시편집 코드리뷰",
-      period: "2024.10 - 2024.11",
-      role: "FE & Team Lead",
-      tech: ["React", "TypeScript", "Yjs", "WebRTC", "Socket.io", "Nginx"],
-      problem: "리뷰 과정에서 '설명/맥락 공유' 비용을 줄이기 위해, 동시편집+화상+채팅을 한 화면으로 통합 필요",
-      approach: [
-        "Yjs CRDT 변경이 React 렌더 사이클과 동기화되지 않아 UI 지연/불일치 발생",
-        "useEffect 기반 구독 시도 → 렌더 타이밍 불안정 확인 → React 18의 외부 스토어 동기화 API 적용 결정",
-      ],
-      solution: [
-        "useSyncExternalStore로 Yjs 문서를 외부 스토어로 구독 → tearing 없이 상태 일관성 확보",
-        "SocketManager 싱글턴으로 전체 실시간 채널의 연결/해제/재연결/에러 흐름을 중앙화",
-        "TURN(Coturn)으로 NAT 환경에서도 ICE candidate 릴레이 연결을 안정화",
-      ],
-      results: [
-        { label: "동시편집", value: "상태 일관성 확보" },
-        { label: "NAT 환경", value: "연결 안정화" },
-      ],
-      links: {
-        demo: "https://jungle.krafton.com/news/59",
-      },
-    },
-    {
-      name: "전남대 주차권 자동화 서비스",
-      summary: "오류 90%+↓ / 1년+ 운영",
-      period: "2023.10 - 2025.01",
-      role: "FE Developer",
-      tech: ["Next.js", "TypeScript", "Nx Monorepo"],
-      problem: "신청 오픈/마감 수동 운영, 신청자 몰림으로 데이터 오류·중복 신청·잘못된 입력 예외 처리 어려움",
-      approach: [
-        "신청 오픈 시 트래픽 몰림으로 중복 요청·입력 오류·만료 등 운영 리스크 발생",
-      ],
-      solution: [
-        "요청 상태(pending/success/fail) 기반 중복 차단",
-        "오류 유형별 UX 표준화",
-        "Nx 모노레포로 학생/관리자 앱 분리 + 공통 UI 라이브러리 구축",
-      ],
-      results: [
-        { label: "신청 오류", value: "90%+↓" },
-        { label: "결과 발표", value: "15분 단축" },
-        { label: "운영 기간", value: "1년+" },
-      ],
-      learnings: "'운영'은 기능 개발보다 예외 처리·상태 제어·협업 리듬이 품질을 만든다",
-    },
-    {
-      name: "Econovation Recruit",
-      summary: "SEO 62→95, LCP 3.2s→1.4s (56%↓)",
-      period: "2022.10 - 2025.01",
-      role: "FE Lead",
-      tech: ["Next.js (App Router)", "TypeScript", "TanStack Query", "Vite"],
-      problem: "CSR 구조로 SEO/초기 로딩 지연 + Google Forms/Trello 중심 운영 파편화",
-      approach: [
-        "Lighthouse 측정으로 SEO 62점, LCP 3.2s 확인",
-        "페이지별 렌더링 전략 분리 필요성 파악 → 지원서(SSR), 소개/FAQ(SSG), 칸반(CSR+Optimistic) 전략 수립",
-      ],
-      solution: [
-        "SSR/SSG 전환 + Hydration 불일치 해결",
-        "TanStack Query staleTime/gcTime 최적화로 불필요한 재요청 감소",
-        "칸반 보드에 Optimistic Update 적용으로 조작 즉시성 확보",
-        "PM2 Cluster + 2대 On-Premise로 무중단 배포/가용성 확보",
-      ],
-      results: [
-        { label: "SEO", before: "62", after: "95" },
-        { label: "LCP", before: "3.2s", after: "1.4s" },
-        { label: "운영 규모", value: "학기당 지원자 100명+" },
-      ],
-      links: {
-        demo: "https://recruit.econovation.kr",
-      },
-    },
-  ],
+  ] satisfies CaseStudy[],
   education: [
     {
       school: "전남대학교",
       degree: "소프트웨어공학과 / 공과대학",
       period: "2018.03 - 2024.08",
     },
-    {
-      school: "크래프톤 정글 6기",
-      degree: "CS 심화 학습 (Pintos/CSAPP 기반 OS/시스템 기초)",
-      period: "2024.07 - 2024.11",
-    },
   ],
-  activities: [
-    {
-      name: "Econovation (IT 개발 동아리)",
-      period: "2021.07 - 2024.08",
-      description:
-        "신입모집/홈페이지 개발 및 운영 프로세스 개선, JS/TS/CSS 스터디 운영(20명+): 커리큘럼/과제/리뷰 진행",
-    },
-    {
-      name: "기술 블로그 운영",
-      period: "Present",
-      description:
-        "blog.ll3.kr — 실무에서 겪은 문제 해결 과정을 기술 블로그에 정리하며 학습을 체계화, 최신 기술 트렌드(Bun, React Native, Shorebird 등) 지속 탐구 및 실서비스 적용",
-    },
-  ],
-  awards: [
-    {
-      title: "제 3회 오아시스 해커톤 최우수상",
-      date: "2022",
-    },
-    {
-      title: "제 2회 SW 중심사업단 SW경진대회 금상",
-      date: "2022",
-    },
-    {
-      title: "제 3회 SW 중심사업단 SW경진대회 은상",
-      date: "2022",
-    },
-    {
-      title: "제 1회 AICOSS 사업단 AI경진대회 동상",
-      date: "2022",
-    },
-    {
-      title: "2022년 2학기 전남대학교 자유학기제 성과보고회 우수상",
-      date: "2022",
-    },
-    {
-      title: "제 1회 SW중심사업단 SW경진대회 장려상",
-      date: "2021",
-    },
-  ],
-  openSource: [
-    {
-      project: "vercel/next.js",
-      description: "Document PR 기여",
-      url: "https://github.com/vercel/next.js/pull/74820",
-    },
-  ],
-  certifications: [
-    {
-      name: "OPIc IM2",
-      date: "",
-    },
-  ],
+  certifications: [{ name: "OPIc IM2 (영어)" }],
   military: {
     service: "공군 806기 병장 만기전역",
-    role: "인터넷/인트라넷 개발병",
+    role: "인터넷 / 인트라넷 개발병",
   },
 };

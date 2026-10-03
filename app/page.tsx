@@ -2,17 +2,17 @@ import { Hero } from "@/components/Hero";
 import { Contact } from "@/components/Contact";
 import { RecentPosts } from "@/components/RecentPosts";
 import { getStaticDatabase } from "@/lib/static-data";
-import { getDefaultCover, getLocalImagePath } from "@/lib/image-utils";
 import { formatDateString } from "@/lib/utils";
 import { siteConfig } from "@/site.config";
 import type { Metadata } from "next";
+import { getLocalImagePath } from "@/lib/image-utils";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.author} | 프론트엔드 개발자 기술 블로그`,
+  title: `${siteConfig.author} | 개발자 기술 블로그`,
   description: siteConfig.description,
   keywords: [
     siteConfig.author,
-    "프론트엔드 개발자",
+    "개발자",
     "기술 블로그",
     "React",
     "Flutter",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "CI/CD",
   ],
   openGraph: {
-    title: `${siteConfig.author} | 프론트엔드 개발자 기술 블로그`,
+    title: `${siteConfig.author} | 개발자 기술 블로그`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.title,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.author} | 프론트엔드 개발자 기술 블로그`,
+    title: `${siteConfig.author} | 개발자 기술 블로그`,
     description: siteConfig.description,
     images: ["/images/og/default.jpg"],
   },
@@ -52,6 +52,7 @@ interface BlogPost {
   title: string;
   description?: string;
   slug: string;
+  publishedAt?: string;
   publishedAtLabel?: string;
   tags?: string[];
   coverImage?: string;
@@ -60,16 +61,21 @@ interface BlogPost {
 async function getRecentPosts(): Promise<BlogPost[]> {
   try {
     const blogData = await getStaticDatabase();
-    const posts = blogData.posts.slice(0, 6);
+    const posts = blogData.posts.slice(0, 3);
 
     return posts.map((post) => ({
       id: post.id,
       title: post.title,
       description: post.description,
       slug: post.slug,
-      publishedAtLabel: post.publishedAt ? formatDateString(post.publishedAt) : "Recent",
+      publishedAt: post.publishedAt,
+      publishedAtLabel: post.publishedAt
+        ? formatDateString(post.publishedAt)
+        : "Recent",
       tags: post.tags,
-      coverImage: post.coverImage ? getLocalImagePath(post.coverImage) : getDefaultCover(post.id),
+      coverImage: post.coverImage
+        ? getLocalImagePath(post.coverImage)
+        : undefined,
     }));
   } catch (error) {
     console.error("Error loading recent posts:", error);
@@ -79,19 +85,18 @@ async function getRecentPosts(): Promise<BlogPost[]> {
 
 export default async function Home() {
   let recentPosts: BlogPost[] = [];
-  const currentYear = new Date().getFullYear();
 
   try {
     recentPosts = await getRecentPosts();
   } catch (error) {
-    console.error('Error loading recent posts:', error);
+    console.error("Error loading recent posts:", error);
   }
 
   return (
-    <main>
-      <Hero />
+    <div>
+      <Hero latestPost={recentPosts[0]} />
       <RecentPosts posts={recentPosts} />
-      <Contact currentYear={currentYear} />
-    </main>
+      <Contact />
+    </div>
   );
 }
