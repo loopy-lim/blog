@@ -1,207 +1,139 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import {
-  getStaticPostBySlug,
-  getStaticAllPostSlugs,
-  getRelatedPosts,
+  getArticle,
+  getStaticDatabase,
+  relatedPosts,
+  seriesPosts,
 } from "@/lib/static-data";
-import { NotionContent } from "@/components/blog/NotionContent";
+import { ArticleBody } from "@/components/blog/ArticleBody";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { ReadingTools } from "@/components/blog/ReadingTools";
-import { DotCluster } from "@/components/ui/DotCluster";
-import { PostImage } from "@/components/blog/PostImage";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
-import Link from "next/link";
 import { formatDateString } from "@/lib/utils";
-import { getLocalImagePath } from "@/lib/image-utils";
 import { siteConfig } from "@/site.config";
-import { ChevronLeft } from "lucide-react";
 
-function toAbsoluteSiteUrl(urlOrPath: string): string {
-  try {
-    return new URL(urlOrPath, siteConfig.url).toString();
-  } catch {
-    return `${siteConfig.url}${urlOrPath.startsWith("/") ? "" : "/"}${urlOrPath}`;
-  }
-}
-
-function safeGetLocalImagePath(
-  imageUrl: string | null | undefined,
-): string | null {
-  if (!imageUrl) return null;
-  return getLocalImagePath(imageUrl) ?? null;
+interface Props {
+  params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  try {
-    return await getStaticAllPostSlugs();
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
+  return (await getStaticDatabase()).posts.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  try {
-    const { slug } = await params;
-    const post = await getStaticPostBySlug(slug);
-    if (!post) return {};
-
-    const title = post.title || "Untitled";
-    const description = post.description || "";
-    const ogImageUrl = `${siteConfig.url}/images/og/${slug}.jpg`;
-
-    return {
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const article = getArticle(slug);
+  if (!article) notFound();
+  const { title, description, publishedAt, tags } = article.post;
+  const image = `${siteConfig.url}/images/og/${slug}.jpg`;
+  return {
+    title,
+    description,
+    authors: [{ name: siteConfig.author }],
+    keywords: tags,
+    openGraph: {
       title,
       description,
-      authors: [{ name: siteConfig.author }],
-      keywords: post.tags?.join(", "),
-      openGraph: {
-        title,
-        description,
-        type: "article",
-        publishedTime: post.publishedAt,
-        tags: post.tags,
-        images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [ogImageUrl],
-      },
-      alternates: {
-        canonical: `${siteConfig.url}/blog/${slug}/`,
-      },
-    };
-  } catch {
-    return {};
-  }
-}
-
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  try {
-    const { slug } = await params;
-    const post = await getStaticPostBySlug(slug);
-    if (!post) notFound();
-
-    const title = post.title || "Untitled";
-    const publishedAt = post.publishedAt;
-    const tags = post.tags || [];
-    const coverUrl = post.coverImage;
-    const localCoverImage = safeGetLocalImagePath(coverUrl);
-    const jsonLdImage = localCoverImage
-      ? toAbsoluteSiteUrl(localCoverImage)
-      : null;
-
-    const relatedPosts = (await getRelatedPosts(slug, tags, 4)).map(
-      (relatedPost) => ({
-        ...relatedPost,
-        coverImage: relatedPost.coverImage
-          ? (safeGetLocalImagePath(relatedPost.coverImage) ?? undefined)
-          : undefined,
-      }),
-    );
-
-    const jsonLdData = {
+      type: "article",
+      publishedTime: publishedAt,
+      tags,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
       title,
-      description: post.description || "",
-      publishedAt: publishedAt || new Date().toISOString(),
-      author: siteConfig.author,
-      images: jsonLdImage ? [jsonLdImage] : [],
-      url: `${siteConfig.url}/blog/${slug}/`,
-    };
-
-    const breadcrumbData = [
-      { name: "Home", url: siteConfig.url },
-      { name: "Blog", url: `${siteConfig.url}/blog/` },
-      { name: title, url: `${siteConfig.url}/blog/${slug}/` },
-    ];
-
-    return (
-      <div className="min-h-screen">
-        <BlogPostingJsonLd {...jsonLdData} />
-        <BreadcrumbJsonLd items={breadcrumbData} />
-        <ReadingProgress key={slug} />
-
-        <div className="page-width py-10 sm:py-16">
-          <Link href="/blog" className="text-link mb-8">
-            <ChevronLeft size={16} aria-hidden="true" /> 모든 기록
-          </Link>
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_200px] xl:gap-16">
-            <article className="max-w-3xl min-w-0">
-              <header className="border-border mb-10 border-b pb-10 sm:mb-12">
-                {localCoverImage && (
-                  <div className="border-border mb-8 aspect-[16/6] overflow-hidden rounded-xl border">
-                    <PostImage
-                      key={localCoverImage}
-                      src={localCoverImage}
-                      eager
-                    />
-                  </div>
-                )}
-                <div className="text-muted mb-4 flex flex-wrap items-center gap-3 text-xs">
-                  <DotCluster />
-                  <time dateTime={publishedAt}>
-                    {publishedAt ? formatDateString(publishedAt) : "최근 기록"}
-                  </time>
-                  {tags.length > 0 && <span aria-hidden="true">·</span>}
-                  <span>{tags.join(" / ")}</span>
-                </div>
-                <h1 className="text-3xl leading-[1.4] font-bold tracking-tight sm:text-4xl">
-                  {title}
-                </h1>
-                {post.description && (
-                  <p className="text-muted mt-5 text-base leading-relaxed">
-                    {post.description}
-                  </p>
-                )}
-                <ReadingTools key={slug} />
-              </header>
-              <div className="mb-8 lg:hidden">
-                <TableOfContents collapsible />
-              </div>
-              <div className="article-content border-border bg-surface rounded-xl border p-5 sm:p-8">
-                <Suspense fallback={<PostSkeleton />}>
-                  <NotionContent pageId={post.id} />
-                </Suspense>
-              </div>
-              <RelatedPosts posts={relatedPosts} />
-              <Link href="/blog" className="text-link mt-10">
-                <ChevronLeft size={16} aria-hidden="true" /> 목록으로 돌아가기
-              </Link>
-            </article>
-            <aside className="sticky top-28 hidden max-h-[calc(100vh-8rem)] overflow-y-auto lg:block">
-              <TableOfContents />
-            </aside>
-          </div>
-        </div>
-      </div>
-    );
-  } catch {
-    notFound();
-  }
+      description,
+      images: [image],
+    },
+    alternates: { canonical: `${siteConfig.url}/blog/${slug}/` },
+  };
 }
 
-function PostSkeleton() {
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const article = getArticle(slug);
+  if (!article) notFound();
+  const { post, body } = article;
+  const { title, description, publishedAt, series } = post;
+  const { posts } = await getStaticDatabase();
+  const parts = series ? seriesPosts(posts, series) : [];
+  const position = parts.findIndex((part) => part.id === post.id);
+  const related =
+    parts.length > 1
+      ? [parts[position + 1], parts[position - 1]].filter(Boolean)
+      : relatedPosts(posts, post);
+  const url = `${siteConfig.url}/blog/${slug}/`;
+  const minutes = Math.max(
+    1,
+    Math.ceil(body.replace(/<[^>]+>|\s/g, "").length / 500),
+  );
   return (
-    <div className="w-full animate-pulse space-y-10">
-      <div className="space-y-4">
-        {[...Array(3)].map((_, i) => (
-          <div key={i} className="bg-surface-alt h-4 w-full rounded-md"></div>
-        ))}
+    <div className="page-width max-w-[60rem] pt-5 pb-16 sm:pt-10">
+      <BlogPostingJsonLd
+        {...{
+          title,
+          description,
+          publishedAt,
+          url,
+          author: siteConfig.author,
+          images: [`${siteConfig.url}/images/og/${slug}.jpg`],
+        }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "홈", url: siteConfig.url },
+          { name: "글", url: `${siteConfig.url}/blog/` },
+          { name: title, url },
+        ]}
+      />
+      <ReadingProgress key={slug} />
+      <Link href="/blog" className="text-link mb-4">
+        <ChevronLeft size={16} aria-hidden="true" />
+        전체 글
+      </Link>
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_200px] xl:gap-16">
+        <article className="mx-auto w-full max-w-[44rem] min-w-0">
+          <header className="mb-7 border-b pb-4 sm:mb-10">
+            <div className="text-muted mb-4 flex flex-wrap items-center gap-3 text-sm">
+              {series && (
+                <span className="text-accent">
+                  {series} · {position + 1}편
+                </span>
+              )}
+              <time dateTime={publishedAt}>
+                {formatDateString(publishedAt)}
+              </time>
+              {!series && <span>{post.tags.join(" · ")}</span>}
+            </div>
+            <h1 className="text-[1.8rem] leading-[1.35] font-bold tracking-[-.035em] text-balance sm:text-[2.5rem]">
+              {title}
+            </h1>
+            <ReadingTools key={slug} minutes={minutes} />
+          </header>
+          <div className="mb-8 lg:hidden">
+            <TableOfContents collapsible />
+          </div>
+          <div className="article-content">
+            <ArticleBody source={body} />
+          </div>
+          <RelatedPosts
+            posts={related}
+            nextId={parts[position + 1]?.id}
+            series={parts.length > 1 ? series : undefined}
+          />
+          <Link href="/blog" className="text-link mt-10">
+            <ChevronLeft size={16} aria-hidden="true" />
+            목록으로 돌아가기
+          </Link>
+        </article>
+        <aside className="sticky top-24 hidden max-h-[calc(100vh-8rem)] overflow-y-auto lg:block">
+          <TableOfContents />
+        </aside>
       </div>
-      <div className="bg-surface-alt h-64 w-full rounded-xl"></div>
     </div>
   );
 }

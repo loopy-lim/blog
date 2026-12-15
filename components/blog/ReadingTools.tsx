@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Link as LinkIcon } from "lucide-react";
 
-export function ReadingTools() {
+export function ReadingTools({ minutes }: { minutes: number }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(
@@ -25,9 +25,9 @@ export function ReadingTools() {
     timerRef.current = setTimeout(() => setStatus("idle"), 3000);
   };
   return (
-    <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-      <p className="text-muted text-xs">
-        한 번의 결과보다, 그 결과에 도달한 과정을 기록합니다.
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <p className="text-muted text-sm">
+        {minutes > 0 && `약 ${minutes}분 읽기`}
       </p>
       <button
         type="button"

@@ -21,16 +21,8 @@ export function Navbar() {
 
 function Navigation({ pathname }: { pathname: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 32);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -63,11 +55,8 @@ function Navigation({ pathname }: { pathname: string }) {
         : pathname.startsWith(href);
 
   return (
-    <header
-      data-scrolled={scrolled}
-      className="pointer-events-none sticky top-0 z-50 h-22 py-3"
-    >
-      <div className="nav-glass pointer-events-auto mx-auto flex items-center justify-between gap-2 border md:grid md:grid-cols-[1fr_auto_1fr]">
+    <header className="nav-glass sticky top-0 z-50 border-b">
+      <div className="page-width mx-auto flex h-16 max-w-[56rem] items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           className="group flex min-h-11 w-fit shrink-0 items-center gap-2.5"

@@ -59,6 +59,10 @@ export interface PostData {
   description: string
   publishedAt: string
   tags: string[]
+  featured?: boolean
+  series?: string
+  seriesOrder?: number
+  category?: string
   coverImage?: string
 }
 
@@ -86,9 +90,10 @@ async function collectAllPostsData(): Promise<PostData[]> {
   for (const post of database.results) {
     try {
       const typedPost = post as any
-      const title = typedPost.properties.title.title[0]?.plain_text || 'Untitled'
+      const text = (parts?: { plain_text: string }[]) => parts?.map(part => part.plain_text).join('').trim()
+      const title = text(typedPost.properties.title.title) || 'Untitled'
       const slug = typedPost.properties.slug.rich_text[0]?.plain_text || typedPost.id
-      const description = typedPost.properties.description?.rich_text[0]?.plain_text || ''
+      const description = text(typedPost.properties.description?.rich_text) || ''
       const publishedAt = typedPost.properties.publishAt?.date?.start || new Date().toISOString()
       const tags = typedPost.properties.tags?.multi_select?.map((tag: any) => tag.name) || []
 
@@ -103,6 +108,10 @@ async function collectAllPostsData(): Promise<PostData[]> {
         description,
         publishedAt,
         tags,
+        featured: typedPost.properties.featured?.checkbox,
+        series: typedPost.properties.series?.select?.name,
+        seriesOrder: typedPost.properties.seriesOrder?.number ?? undefined,
+        category: typedPost.properties.category?.select?.name,
         coverImage: coverUrl || undefined,
       })
 

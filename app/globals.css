@@ -18,44 +18,26 @@
 
 :root {
   color-scheme: light;
-  --background: #fafaf9;
-  --foreground: #242422;
+  --background: #fcfcfb;
+  --foreground: #191a20;
   --surface: #ffffff;
-  --surface-alt: #f0f0ed;
-  --muted: #64645f;
-  --border: #deded8;
-  --accent: #0048f4;
+  --surface-alt: #f1f2f5;
+  --muted: #606572;
+  --border: #e2e3e7;
+  --accent: #2952d3;
   --overlay: #16161899;
-  --notion-gray: #64645f;
-  --notion-brown: #805234;
-  --notion-orange: #a54800;
-  --notion-yellow: #806000;
-  --notion-green: #286442;
-  --notion-blue: #0048f4;
-  --notion-purple: #7844a7;
-  --notion-pink: #a43576;
-  --notion-red: #b52d35;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #161618;
-  --foreground: #ededeb;
-  --surface: #1d1d20;
-  --surface-alt: #27272b;
-  --muted: #aaaab2;
-  --border: #343439;
+  --background: #0c0d10;
+  --foreground: #ededf0;
+  --surface: #131418;
+  --surface-alt: #1b1d24;
+  --muted: #a6aab7;
+  --border: #292b32;
   --accent: #8aa9ff;
   --overlay: #000000b3;
-  --notion-gray: #aaaab2;
-  --notion-brown: #d9ae8c;
-  --notion-orange: #ffb57a;
-  --notion-yellow: #e5cd75;
-  --notion-green: #8ed5a8;
-  --notion-blue: #8aa9ff;
-  --notion-purple: #c6a4ef;
-  --notion-pink: #eea5d1;
-  --notion-red: #ff9ca3;
 }
 
 @theme inline {
@@ -135,23 +117,22 @@
     box-shadow: 0 4px 20px #00000006;
     transition: border-color 180ms ease;
   }
-  .nav-glass {
-    width: min(100% - 2rem, 68rem);
-    max-width: 68rem;
-    height: 4rem;
-    padding-inline: 1rem;
-    border-radius: 1.25rem;
-    transition:
-      max-width 300ms ease,
-      height 300ms ease,
-      border-radius 300ms ease,
-      border-color 180ms ease;
+  .chart-hatch {
+    background: repeating-linear-gradient(
+      120deg,
+      var(--muted) 0 1px,
+      transparent 1px 4px
+    );
   }
-  header[data-scrolled="true"] .nav-glass {
-    max-width: 44rem;
-    height: 3.5rem;
-    border-radius: 9999px;
-    border-color: var(--border);
+  .article-content {
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    letter-spacing: -0.012em;
+  }
+  @media (min-width: 640px) {
+    .article-content {
+      font-size: 1.125rem;
+    }
   }
   .nav-brand-mark {
     width: 1.75rem;
@@ -341,11 +322,91 @@
   .image-zoom-dialog[data-closing="true"] .image-zoom-caption {
     animation: image-zoom-reveal 280ms ease both reverse;
   }
-  .notion-content > :first-child {
+  .prose-body {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .prose-body > :is(p, ul, ol, blockquote),
+  .prose-body li > :is(p, ul, ol) {
+    margin-block: 1.35em;
+  }
+  .prose-body > :first-child {
     margin-top: 0;
   }
-  .notion-content :is(h1, h2, h3)[id] {
-    scroll-margin-top: 6rem;
+  .prose-body :is(h2, h3, h4) {
+    margin: 2.2em 0 0.8em;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.035em;
+  }
+  .prose-body h2 {
+    font-size: 1.52em;
+  }
+  .prose-body h3 {
+    font-size: 1.22em;
+  }
+  .prose-body a[id] {
+    display: block;
+  }
+  .prose-body a[href] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .prose-body ul {
+    list-style: disc;
+  }
+  .prose-body ol {
+    list-style: decimal;
+  }
+  .prose-body :is(ul, ol) {
+    padding-inline-start: 1.35em;
+  }
+  .prose-body li {
+    margin-block: 0.5em;
+  }
+  .prose-body li::marker {
+    color: var(--muted);
+  }
+  .prose-body hr {
+    margin-block: 2.75em;
+  }
+  .prose-body blockquote {
+    padding-left: 1em;
+    border-left: 2px solid var(--accent);
+  }
+  .prose-body :not(pre) > code {
+    background: var(--surface-alt);
+    font-size: 0.88em;
+    padding: 0.12em 0.28em;
+    border-radius: 4px;
+  }
+  .prose-body table {
+    width: 100%;
+    min-width: 28rem;
+    text-align: left;
+    font-size: 0.875em;
+  }
+  .prose-body :is(th, td) {
+    border-bottom: 1px solid var(--border);
+    padding: 0.65em 0.8em;
+  }
+  .prose-body th {
+    background: var(--surface-alt);
+  }
+  .prose-body > figure {
+    margin: 2.25em 0;
+  }
+  .prose-body > figure > figcaption:last-child {
+    color: var(--muted);
+    margin-top: 0.75em;
+    font-size: 0.8em;
+    text-align: center;
+  }
+  .prose-body pre {
+    overflow: auto;
+    word-break: normal;
+    letter-spacing: 0;
   }
   .shiki-container pre {
     margin: 0;

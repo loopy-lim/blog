@@ -17,12 +17,6 @@ export interface CaseStudy {
   links?: { demo?: string; blog?: string };
 }
 
-// Keep the public summary aligned with the supplied portfolio and article body.
-export const postDescriptionOverrides: Record<string, string> = {
-  "node-to-bun-cicd-pipeline-optimization":
-    "Bun 전환과 Docker 캐시 전략으로 CI/CD 실행 시간을 13분에서 6분 39초로 줄인 과정과 검증 기준을 정리했습니다.",
-};
-
 // Content adapted from the resume and portfolio supplied on 2026-10-03.
 export const resume = {
   basics: {

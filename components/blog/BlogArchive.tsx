@@ -91,33 +91,26 @@ export function BlogArchive({ posts }: { posts: PostSummary[] }) {
         )}
       </div>
 
-      <div
-        className="mb-5 flex flex-wrap gap-2"
-        role="group"
-        aria-label="태그로 필터"
-      >
-        {["", ...tags].map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={tag === value}
-            onClick={() => setTag(value)}
-            aria-controls="archive-results"
-            className={`min-h-11 rounded-lg px-3 text-sm transition-colors ${tag === value ? "bg-foreground text-background" : "text-muted hover:bg-surface-alt hover:text-foreground"}`}
-          >
-            {value || "전체"}
-          </button>
-        ))}
-      </div>
-
-      <div className="border-border flex items-center justify-between gap-4 border-b pb-4">
+      <div className="flex flex-wrap items-center gap-x-4 border-b pb-3">
+        <select
+          aria-label="태그로 필터"
+          value={tag}
+          onChange={(event) => setTag(event.target.value)}
+          aria-controls="archive-results"
+          className="min-h-11 bg-transparent text-sm"
+        >
+          <option value="">모든 태그</option>
+          {tags.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
         <p
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="text-muted text-xs"
+          className="text-muted mr-auto text-xs"
         >
-          {results.length}개의 글{tag ? ` · ${tag}` : ""}
+          {results.length}개의 글
         </p>
         <label className="text-muted flex min-h-11 items-center gap-2 text-xs">
           <span className="sr-only">글 정렬</span>

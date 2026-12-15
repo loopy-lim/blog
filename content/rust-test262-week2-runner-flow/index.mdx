@@ -1,0 +1,211 @@
+---
+id: "3322c39d-6e1f-8177-8abf-e00b3c972473"
+title: "Rust로 test262 읽기, 2주차: 테스트 한 건을 판정하는 실행기"
+description: "테스트 파일을 읽는 분석기에 실행기를 붙였습니다. 언제 테스트를 건너뛰고, 어떤 결과를 통과로 볼지 정리했습니다."
+publishedAt: "2026-03-29"
+tags: []
+category: "연구 노트"
+series: "Rust로 JavaScript 엔진 이해하기"
+seriesOrder: 3
+---
+
+> 파일을 읽는 데서 멈추지 않고, 그 정보를 바탕으로 실제로 한 건을 판정하는 단계까지 나아갔어요.
+
+Rust로 `test262`를 공부하고 있어요. 1주차에는 테스트 파일 하나를 읽고 frontmatter metadata와 body를 분리하는 분석기를 만들었고, 2주차에는 그 metadata를 **실제 실행 흐름과 연결**하는 쪽으로 한 걸음 더 나아갔어요.
+
+핵심은 거창한 JavaScript 엔진을 만드는 게 아니었어요. 목표는 아주 작게 잘라서, `run <path>` 명령 하나로 테스트 한 건을 **skip / pass / fail** 중 어디에 놓을지 판정할 수 있게 만드는 것이었어요.
+
+<a id="23014678-b4eb-413b-805e-88ee98c33ff1" />
+
+## TL;DR
+
+- `cargo run -- run <path>` 형태의 **최소 runner**를 붙였다
+- parser와 evaluator를 아주 작은 범위로 연결했다
+- `negative.phase == parse | runtime`를 읽어 pass/fail을 나누게 했다
+- `includes`, `module`, feature-gated case 등은 보수적으로 **skip 처리**했다
+- 이 흐름 덕분에 3주차에는 lexical environment를 어디에 붙일지 코드상으로 보이기 시작했다
+
+---
+
+<a id="482ad4bf-3b5a-4d46-be26-97a5b9dd82f4" />
+
+## 1주차 다음에 바로 실행기로 가지 않은 이유
+
+1주차를 마치면 당연히 "이제 JavaScript를 실행해보자"는 쪽으로 마음이 가요. 저도 그랬어요. 그런데 막상 코드를 보면, 실행기 이전에 먼저 정리해야 할 게 하나 있었어요.
+
+`test262`는 단순히 JavaScript 코드 조각만 들어 있는 게 아니라, **이 테스트를 어떤 조건에서 어떻게 해석해야 하는지도 함께 담고 있어요.** 어떤 테스트는 parse 단계에서 실패해야 정상이고, 어떤 테스트는 runtime error가 나야 정상이에요. harness helper를 로드해야 하는 것도 있고, 아예 지금 단계에서는 건너뛰는 편이 맞는 것도 있어요.
+
+그래서 2주차에서는 evaluator를 정교하게 만드는 것보다, **metadata를 실제 판정 흐름과 연결하는 작은 runner를 만드는 것**에 집중했어요.
+
+---
+
+<a id="09fd4899-3a9e-49f6-8016-f1c3ac009602" />
+
+## 이번 주 목표
+
+> **할 것**
+
+- `run <path>` 명령 추가
+- 최소 AST / parser / evaluator 연결
+- `negative.phase == parse | runtime` 초안 처리
+- `includes`, `module`, feature-gated case에 대한 skip 정책 정리
+
+> **일부러 하지 않기로 한 것**
+
+- binary expression, variable declaration 지원
+- lexical environment 도입
+- strict mode semantics 구현
+- harness helper 실행
+
+학습 프로젝트에서는 여전히 *어디까지 안 할지를 먼저 정하는 게 중요하다*는 걸 다시 느꼈어요.
+
+---
+
+<a id="cff50b6f-c9cd-4012-961a-aaae4263117d" />
+
+## 이번 주에 만든 흐름
+
+<RunnerFlow />
+
+전체 흐름은 아주 작아요.
+
+1. test262 파일을 읽는다
+2. frontmatter metadata와 body를 분리한다
+3. metadata를 보고 먼저 **skip 여부**를 판단한다
+4. skip이 아니면 body를 parser에 넘긴다
+5. parse error 발생 시 `negative.phase == parse`인지 확인한다
+6. parse 성공 시 evaluator로 넘긴다
+7. runtime error 발생 시 `negative.phase == runtime`인지 확인한다
+8. 최종적으로 `Passed` **/** `Failed` **/** `Skipped` 중 하나를 반환한다
+
+이 흐름이 들어가면서 각 모듈의 **책임 경계**가 명확해졌어요.
+
+- **runner** — 테스트 정책을 판정한다
+- **parser** — body를 최소 AST로 바꾼다
+- **evaluator** — AST를 최소 Value로 계산한다
+
+이렇게 잘라두니 다음 주에 무엇을 어디에 붙여야 할지도 더 잘 보였어요.
+
+---
+
+<a id="8519a7be-de5e-4fd3-86ba-d49849bbb4e1" />
+
+## parser와 evaluator를 작게 유지한 이유
+
+현재 parser는 정말 작아요. `;` 기준으로 statement를 나누고, **literal과 identifier 정도만** 다뤄요.
+
+지금 다룰 수 있는 범위는 대략 이 정도예요.
+
+```javascript
+1;
+true;
+null;
+missingValue;
+```
+
+여기서 중요한 건, parser가 정교한 JavaScript parser가 아니라는 점이에요. **runner와 연결하기 위한 최소 AST 생성기**에 더 가까워요.
+
+evaluator도 마찬가지예요. literal은 바로 `Value`로 바꾸지만, identifier는 아직 lookup을 하지 않아요. 그래서 `missingValue;` 같은 코드는 일부러 runtime error로 남겨두고 있어요.
+
+처음에는 덜 만든 코드처럼 보였는데, 오히려 좋았어요. 이 placeholder 덕분에 `negative.phase == runtime` 테스트를 아주 작은 범위에서도 바로 연결해볼 수 있었거든요.
+
+> 지금 evaluator는 정답 엔진이 아니라 **runner 판정 연습용 최소 실행기**예요.
+
+---
+
+<a id="3dfeca23-bd89-43ab-ab0e-0bd7fcc69d5c" />
+
+## 2주차에서 특히 좋았던 지점 — skip / parse / runtime의 분리
+
+가장 의미 있었던 부분은, **실패를 하나로 뭉개지 않고 단계별로 나눠서 보게 된 점**이었어요.
+
+| **조건** | **결과** |
+| --- | --- |
+| 지원 범위 밖인 경우 | `Skipped` |
+| 파싱 오류를 기대했고 파싱 단계에서 예상한 오류가 난 경우 | `Passed` |
+| 실행 오류를 기대했고 실행 단계에서 예상한 오류가 난 경우 | `Passed` |
+| 오류를 기대하지 않았고 정상적으로 평가된 경우 | `Passed` |
+| 지원하는 테스트에서 기대와 실제 결과가 다른 경우 | `Failed` |
+
+이렇게 나누고 나니, "실패했다"는 말 하나 안에도 **전혀 다른 의미**가 들어 있다는 게 선명하게 느껴졌어요.
+
+`test262`는 이런 구분을 metadata 수준에서 이미 제공하고 있기 때문에, 이를 무시하고 곧바로 evaluator를 키우는 것보다 **판정 정책을 먼저 세우는 쪽이 훨씬 자연스러웠어요.**
+
+---
+
+<a id="37570d87-5ae0-4bdf-a3e0-677580833c94" />
+
+## 구현하면서 배운 점
+
+의외로 parser보다 **runner 쪽에서 더 많이 배웠어요.**
+
+보통 엔진 공부라고 하면 AST나 evaluator 구현에 먼저 눈이 가는데, `test262`와 함께 보면 오히려 *무엇을 지원하지 않는지*, *어떤 실패를 정상으로 볼지*, *어떤 테스트를 보수적으로 건너뛸지* 같은 정책이 굉장히 중요해요.
+
+또 하나 흥미로웠던 건 `Expr`**와** `Value`**를 분리해 둔 구조**였어요.
+
+- `Expr` — 아직 계산되지 않은 문법 구조
+- `Value` — 계산이 끝난 런타임 결과
+
+예를 들어 `Identifier`는 지금 당장은 값이 아니라 *이름*이에요. evaluator가 나중에 environment에서 lookup해야 비로소 `Value`가 돼요. 이 차이를 코드에서 분리해 두니, 3주차에 lexical environment를 도입해야 하는 이유가 훨씬 명확해졌어요.
+
+---
+
+<a id="8f25d0c9-b4aa-47af-ba53-6b324ea7f720" />
+
+## 아쉬웠던 점과 정리한 것
+
+마무리하면서 몇 가지를 같이 정리했어요.
+
+1. **parser 테스트 정비** — 예전 학습용 TODO 테스트가 현재 구현과 안 맞아서 테스트 신뢰도를 떨어뜨리고 있었어요. 지금 구현 기준에 맞게 identifier 파싱 테스트로 교체했어요.
+2. **runtime expectation 개선** — 처음엔 "runtime error가 나면 통과" 정도로만 봤는데, metadata에 `negative.type`이 이미 있어서 기대하는 에러 타입을 결과 설명에 드러내도록 다듬었어요. 아직 엄격 비교까지는 아니지만, 적어도 *어떤 기대를 가지고 판정했는지*는 보이게 했어요.
+3. **skip 정책 강화** — `includes`, `module`뿐 아니라 feature-gated case, async/generator 흔적이 보이는 경우도 2주차 범위에서는 우선 skip하는 쪽으로 가져갔어요.
+
+구현량은 크게 늘지 않았지만, **지금 어디까지를 지원한다고 말할 수 있는지**를 훨씬 분명하게 만들어줬어요.
+
+---
+
+<a id="d9416f0a-d04e-4fa5-8df1-676a044a826b" />
+
+## 지금 가능한 샘플 흐름
+
+아래 명령들로 2주차 흐름을 확인할 수 있어요.
+
+```bash
+cargo run -- run fixtures/sample-test262/week2-pass.js
+cargo run -- run fixtures/sample-test262/week2-runtime-error.js
+cargo run -- run fixtures/sample-test262/week2-parse-error.js
+cargo run -- run fixtures/sample-test262/week2-skip.js
+cargo test
+```
+
+각각 **정상 평가**, **runtime error 기대**, **parse error 기대**, **범위 밖 skip** 케이스를 한 건씩 확인할 수 있어요. 작지만, 이 네 개만으로도 현재 러너의 판정 철학이 꽤 잘 드러나요.
+
+---
+
+<a id="5c3d1c1d-2785-41ad-9e60-e211cf1aa902" />
+
+## 다음 주에는
+
+자연스럽게 **lexical environment** 쪽으로 넘어가게 될 것 같아요.
+
+현재 identifier는 무조건 runtime error예요. 바로 그 지점 때문에 다음 주 목표가 더 선명해졌어요.
+
+- identifier를 environment에서 **lookup**할 수 있게 만들기
+- 최소 variable declaration을 AST와 evaluator에 추가하기
+- `let x = 1; x;` 같은 흐름을 실제로 통과시키기
+
+2주차가 *판정 흐름을 붙인 주*였다면, 3주차는 **이름을 저장하고 다시 찾는 가장 작은 런타임 모델을 붙이는 주**가 될 거예요.
+
+---
+
+<a id="7eb210d3-1349-49f4-a27b-73aecdec9d35" />
+
+## 마무리
+
+겉보기에는 작아요. 아직 binary expression도 없고, 변수 선언도 없고, 함수 호출은 당연히 없어요. 그런데 오히려 그래서 더 좋았어요.
+
+엔진 공부를 할 때 자꾸 evaluator나 parser부터 크게 만들고 싶어지는데, `test262`와 같이 가다 보니 먼저 필요한 건 **실행 정책과 판정 흐름을 설명할 수 있는 구조**라는 걸 배웠어요.
+
+1주차가 *파일을 읽는 주* 였다면, 2주차는 *그 정보를 바탕으로 이 테스트를 지금 어떻게 다룰 것인지 결정하는 주* 였어요. 덕분에 다음 단계도 훨씬 선명해졌어요.
+
+다음 주에는 여기서 한 걸음 더 나아가, identifier가 더 이상 무조건 실패하지 않도록 작은 environment를 붙여보려고 해요.

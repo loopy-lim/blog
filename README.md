@@ -1,233 +1,58 @@
-# Blog
+# 임채승의 개발 기록
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-38B2AC?logo=tailwind-css)](https://tailwindcss.com/)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare)](https://pages.cloudflare.com/)
+[blog.ll3.kr](https://blog.ll3.kr) · Next.js App Router, React, MDX, Tailwind CSS. Cloudflare Pages에 `out/`을 정적 배포합니다.
 
-**Live Demo**: [blog.ll3.kr](https://blog.ll3.kr)
+## 실행
 
-Next.js 15 기반의 개인 블로그입니다. Notion을 Headless CMS로 사용하며, Cloudflare Pages에 정적 배포됩니다.
-
-## Features
-
-### Content Management
-- **Notion as CMS** - Notion 데이터베이스에서 블로그 콘텐츠 관리
-- **Static Export** - 빌드 시점에 모든 페이지를 정적 HTML로 생성
-- **Build-time Data Generation** - Notion API 데이터를 JSON으로 캐싱하여 빌드 성능 최적화
-
-### SEO Optimization
-- **Open Graph Images** - 포스트별 커스텀 OG 이미지 자동 생성
-- **RSS Feed** - RSS 2.0 피드 자동 생성
-- **Sitemap** - 검색엔진 최적화를 위한 sitemap.xml 생성
-- **JSON-LD** - 구조화된 데이터 마크업
-
-### UI/UX
-- **Reading Progress** - 포스트 읽기 진행률 표시
-- **Table of Contents** - 자동 생성되는 목차
-- **Image Zoom** - 이미지 클릭 시 확대 보기
-- **Syntax Highlighting** - Shiki 기반 코드 하이라이팅
-- **Responsive Design** - 모바일 친화적 반응형 디자인
-
-## Tech Stack
-
-| Category | Technology |
-|----------|------------|
-| Framework | Next.js 15 (App Router) |
-| Runtime | React 19 |
-| Language | TypeScript 5.8 |
-| Styling | Tailwind CSS 4.1 |
-| CMS | Notion API |
-| Build | Bun |
-| Deployment | Cloudflare Pages |
-| Code Highlighting | Shiki |
-| Animations | Framer Motion |
-
-## Getting Started
-
-### Prerequisites
-
-- [Bun](https://bun.sh/) >= 1.0
-- Node.js >= 18 (for compatibility)
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/loopy/blog.git
-cd blog
-
-# Install dependencies
-bun install
-```
-
-### Environment Variables
-
-`.env.local.example`을 복사하여 `.env.local`을 생성합니다:
-
-```bash
-cp .env.local.example .env.local
-```
-
-필요한 환경 변수:
-
-```env
-# Notion API Configuration
-NOTION_API_KEY=secret_xxxxxxxxxxxxxxxxxxxx
-NOTION_DATABASE_ID=xxxxxxxxxxxxxxxxxxxxxxxxxx
-
-# Site Configuration
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-NEXT_PUBLIC_AUTHOR_NAME=Your Name
-
-# Optional: Analytics
-NEXT_PUBLIC_GA_ID=
-NEXT_PUBLIC_GTM_ID=
-```
-
-### Development
-
-```bash
-# Start development server
+```sh
+bun install --frozen-lockfile
 bun dev
 ```
 
-브라우저에서 [http://localhost:3000](http://localhost:3000)을 엽니다.
+기본 주소는 `http://localhost:3000`입니다. `.env.local.example`의 사이트 주소, 작성자, 분석 도구 설정은 선택 사항입니다. 글을 읽거나 빌드할 때 Notion 토큰은 필요 없습니다.
 
-## Notion Setup
+## 글 작성
 
-### 1. Notion Integration 생성
+`content/<slug>/index.mdx`를 만듭니다. 폴더 이름이 `/blog/<slug>/`의 주소가 됩니다. 기존 폴더는 대소문자까지 그대로 두세요. MDX는 서버에서 코드로 실행되므로 검토한 로컬 파일만 사용하세요.
 
-1. [Notion Developers](https://www.notion.so/my-integrations)에서 새 Integration 생성
-2. API Key 복사하여 `NOTION_API_KEY`에 설정
+```mdx
+---
+title: "테스트 한 건을 읽는 방법"
+description: "테스트 파일에서 메타데이터와 본문을 분리합니다."
+publishedAt: "2026-03-11"
+tags: [Rust, JavaScript]
+category: "연구 노트"
+series: "Rust로 JavaScript 엔진 이해하기"
+seriesOrder: 4
+draft: true
+---
 
-### 2. Database 생성
+## 파일 구조
 
-Notion에서 새 데이터베이스를 생성하고 다음 속성을 추가:
+본문을 Markdown으로 작성합니다.
 
-| Property Name | Type | Description |
-|---------------|------|-------------|
-| `title` | Title | 포스트 제목 |
-| `slug` | Rich Text | URL 슬러그 (비워두면 페이지 ID 사용) |
-| `description` | Rich Text | 포스트 설명 (SEO용) |
-| `publishAt` | Date | 발행 날짜 |
-| `tags` | Multi-select | 태그 |
-| `draft` | Checkbox | true면 비공개 |
+<Figure src="/media/example.png" alt="메타데이터와 본문의 경계" />
+```
 
-### 3. Integration 연결
+- `title`, `description`, `publishedAt`은 필수입니다. `id`는 생략하면 폴더 이름을 사용합니다. 기존 Notion 글은 원래 ID를 유지합니다.
+- `draft: true`인 글은 홈, 검색, 상세 경로, RSS, 사이트맵, OG 생성 대상에서 빠집니다. 공개하려면 본문 검토 후 `draft`를 제거하세요.
+- 연재는 `series` 이름으로 묶입니다. `seriesOrder`가 있는 글을 먼저 순서대로 보여주고 나머지는 발행일순으로 정렬합니다.
+- 사진과 도표는 `public/media/`에 둡니다. `Figure`는 확대와 캡션을 지원합니다. 표, 목록, 코드 블록은 Markdown 문법을 사용합니다. `##`와 `###`는 목차에 표시됩니다. 이전한 글의 `<a id="..." />`는 기존 링크를 위한 앵커입니다.
+- 글 전용 시각화는 `components/blog/ArticleFigures.tsx`에서 정의하고 `components/blog/ArticleBody.tsx`에 등록합니다. 원문에 없는 측정값을 추가하지 않습니다.
 
-1. 데이터베이스 페이지에서 "..." 메뉴 > "Add connections"
-2. 생성한 Integration 선택
-3. Database ID를 URL에서 복사: `https://www.notion.so/[DATABASE_ID]?v=...`
+## 검증 및 빌드
 
-## Build & Deployment
-
-### Build Process
-
-이 프로젝트는 정적 사이트 생성을 위해 다단계 빌드 파이프라인을 사용:
-
-```bash
+```sh
+bun run type-check
+bun lint
+bun test
 bun run build
+bun start
 ```
 
-빌드 단계:
+`bun run build`는 공유 이미지, RSS, 정적 페이지 순으로 생성합니다. 생성된 파일은 직접 편집하지 않습니다. 배포 설정은 빌드 명령 `bun run build`, 출력 디렉터리 `out`입니다.
 
-1. **download-images** - Notion 이미지를 로컬로 다운로드
-2. **build-data** - Notion 데이터를 JSON으로 캐싱
-3. **generate-og-images** - OG 이미지 생성
-4. **generate-rss** - RSS 피드 생성
-5. **next build** - Next.js 정적 빌드
-
-각 단계는 실패해도 빌드가 계속 진행되도록 설계되어 있습니다.
-
-### Cloudflare Pages
-
-1. Cloudflare Pages 프로젝트 생성
-2. Build settings:
-   - **Build command**: `bun run build`
-   - **Build output directory**: `out`
-3. Environment variables 설정
-4. 배포
-
-## Project Structure
-
-```
-├── app/                          # Next.js App Router
-│   ├── layout.tsx               # 루트 레이아웃
-│   ├── page.tsx                 # 홈페이지
-│   ├── globals.css              # 전역 스타일
-│   ├── sitemap.ts               # Sitemap 생성
-│   ├── robots.ts                # Robots.txt
-│   └── blog/
-│       ├── page.tsx             # 블로그 목록
-│       └── [slug]/
-│           └── page.tsx         # 개별 포스트
-├── components/                   # React 컴포넌트
-│   ├── blog/                    # 블로그 관련
-│   │   ├── NotionContent.tsx   # Notion 렌더러
-│   │   ├── BlockRenderer.tsx   # 블록 렌더러
-│   │   ├── CodeBlock.tsx       # 코드 하이라이팅
-│   │   ├── PostCard.tsx        # 포스트 카드
-│   │   ├── ReadingProgress.tsx # 읽기 진행률
-│   │   ├── TableOfContents.tsx # 목차
-│   │   └── ZoomableImage.tsx   # 이미지 확대
-│   ├── seo/                     # SEO 컴포넌트
-│   │   └── JsonLd.tsx          # 구조화된 데이터
-│   └── ui/                      # UI 컴포넌트
-├── lib/                         # 유틸리티
-│   ├── notion.ts               # Notion API 래퍼
-│   ├── static-data.ts          # 정적 데이터 로더
-│   └── utils.ts                # 공용 유틸리티
-├── scripts/                     # 빌드 스크립트
-│   ├── build-data.ts           # 데이터 빌드
-│   ├── download-images.ts      # 이미지 다운로드
-│   ├── generate-og-images.ts   # OG 이미지 생성
-│   └── generate-rss.ts         # RSS 생성
-├── data/                        # 빌드된 데이터 (gitignored)
-│   ├── blog.json               # 포스트 메타데이터
-│   └── post-*.json             # 개별 포스트 데이터
-├── public/                      # 정적 파일
-│   └── images/notion/          # 다운로드된 Notion 이미지
-└── out/                         # 빌드 출력 (gitignored)
-```
-
-## Commands
-
-| Command | Description |
-|---------|-------------|
-| `bun dev` | 개발 서버 시작 (localhost:3000) |
-| `bun build` | 프로덕션 빌드 |
-| `bun start` | 빌드된 사이트 로컬 서빙 |
-| `bun lint` | Oxlint 실행 |
-| `bun type-check` | TypeScript 타입 검사 |
-| `bun build-data` | Notion 데이터 JSON 생성 |
-| `bun download-images` | Notion 이미지 다운로드 |
-| `bun generate-og-images` | OG 이미지 생성 |
-| `bun generate-rss` | RSS 피드 생성 |
-
-## Customization
-
-### Site Configuration
-
-`site.config.ts`에서 사이트 설정을 수정:
-
-```typescript
-export const siteConfig = {
-  title: 'My Blog',
-  author: 'Your Name',
-  description: 'Site description',
-  url: 'https://your-domain.com',
-  ogImage: '/og-image.jpg',
-  links: {
-    github: 'https://github.com/your-username',
-  },
-}
-```
-
-### Styling
-
-- `app/globals.css` - 전역 스타일 및 Notion 콘텐츠 스타일
-- `tailwind.config.ts` - Tailwind 설정
+`data/`는 이전 전 메타데이터 백업입니다. `build-data`와 `download-images`는 예전 Notion 백업용 명령으로, 현재 빌드에는 사용하지 않습니다. 이전 범위와 확인이 필요한 원고는 [이전 기록](docs/content-migration.md)을 참고하세요.
 
 ## License
 

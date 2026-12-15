@@ -1,13 +1,9 @@
 import { Suspense } from "react";
 import { getStaticDatabase } from "@/lib/static-data";
 import { BlogArchive } from "@/components/blog/BlogArchive";
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
 import { formatDateString } from "@/lib/utils";
 import { siteConfig } from "@/site.config";
 import type { Metadata } from "next";
-import { getLocalImagePath } from "@/lib/image-utils";
-import { DotCluster } from "@/components/ui/DotCluster";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -43,23 +39,10 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   return (
-    <div className="page-width py-12 sm:py-16">
-      <div className="max-w-4xl">
-        <header className="mb-10">
-          <Link href="/" className="text-link mb-4">
-            <ChevronLeft size={14} />
-            홈으로
-          </Link>
-
-          <div className="flex flex-col">
-            <h1 className="text-foreground mb-4 flex items-center gap-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-              <DotCluster />
-              기록
-            </h1>
-            <p className="text-muted max-w-xl text-base leading-relaxed">
-              기술적인 도전, 배움의 기록, 그리고 일상의 생각들을 공유합니다.
-            </p>
-          </div>
+    <div className="page-width max-w-[56rem] py-12 sm:py-16">
+      <div>
+        <header className="mb-8">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">전체 글</h1>
         </header>
 
         <Suspense fallback={<PostListSkeleton />}>
@@ -95,10 +78,14 @@ async function PostList() {
     return (
       <BlogArchive
         posts={blogData.posts.map((post) => ({
-          ...post,
-          coverImage: post.coverImage
-            ? getLocalImagePath(post.coverImage)
-            : undefined,
+          id: post.id,
+          title: post.title,
+          slug: post.slug,
+          description: post.description,
+          tags: post.tags,
+          category: post.category,
+          series: post.series,
+          publishedAt: post.publishedAt,
           publishedAtLabel: post.publishedAt
             ? formatDateString(post.publishedAt)
             : "Recent",

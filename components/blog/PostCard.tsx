@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { PostImage } from "./PostImage";
 
 export interface PostSummary {
   id: string;
@@ -11,43 +9,38 @@ export interface PostSummary {
   publishedAtLabel?: string;
   tags?: string[];
   coverImage?: string;
+  category?: string;
+  series?: string;
 }
 
 export function PostCard({ post }: { post: PostSummary }) {
   return (
-    <article className="group border-border border-b last:border-0">
+    <article className="border-b">
       <Link
         href={`/blog/${post.slug}`}
-        className={`dot-card relative grid items-center gap-5 rounded-lg py-7 transition-colors sm:gap-8 sm:py-8 ${post.coverImage ? "sm:grid-cols-[1fr_200px]" : "grid-cols-[1fr_20px]"}`}
+        className="group grid gap-2 py-6 sm:grid-cols-[7rem_1fr] sm:gap-6 sm:py-8"
       >
-        <div className="min-w-0 flex-1">
-          <div className="text-muted mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-            <time dateTime={post.publishedAt}>
-              {post.publishedAtLabel || "최근 기록"}
-            </time>
-            {post.tags?.length ? <span aria-hidden="true">·</span> : null}
-            <span>{post.tags?.slice(0, 2).join(" / ")}</span>
-          </div>
-          <h3 className="dot-card-title decoration-foreground/40 text-lg leading-relaxed font-bold tracking-tight underline-offset-4 group-hover:underline sm:text-xl">
+        <time
+          className="text-muted pt-1 text-sm tabular-nums"
+          dateTime={post.publishedAt}
+        >
+          {post.publishedAtLabel}
+        </time>
+        <div className="min-w-0">
+          <h3 className="group-hover:text-accent text-xl leading-snug font-bold tracking-tight transition-colors">
             {post.title}
           </h3>
           {post.description && (
-            <p className="text-muted mt-2 line-clamp-2 text-sm leading-relaxed">
+            <p className="text-muted mt-2 line-clamp-2 text-[15px] leading-7">
               {post.description}
             </p>
           )}
+          <p className="text-muted mt-3 text-xs empty:hidden">
+            {[post.category, post.series, ...(post.tags ?? [])]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
         </div>
-        {post.coverImage ? (
-          <div className="border-border relative aspect-[16/9] overflow-hidden rounded-lg border sm:aspect-[4/3]">
-            <PostImage key={post.coverImage} src={post.coverImage} />
-          </div>
-        ) : (
-          <ArrowUpRight
-            size={20}
-            aria-hidden="true"
-            className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        )}
       </Link>
     </article>
   );

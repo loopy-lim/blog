@@ -10,7 +10,13 @@ export function searchPosts<T extends PostSummary>(
   return posts
     .filter((post) => {
       if (tag && !post.tags?.includes(tag)) return false;
-      const text = [post.title, post.description, ...(post.tags ?? [])]
+      const text = [
+        post.title,
+        post.description,
+        post.series,
+        post.category,
+        ...(post.tags ?? []),
+      ]
         .join(" ")
         .toLocaleLowerCase();
       return words.every((word) => text.includes(word));
