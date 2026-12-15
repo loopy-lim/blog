@@ -2,12 +2,9 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import sharp from "sharp";
+import { imageSource } from "../lib/image-source";
 
 const IMAGES_DIR = path.join(process.cwd(), "public", "images", "notion");
-const NOTION_SIGNED_IMAGE_HOSTS = new Set([
-  "prod-files-secure.s3.us-west-2.amazonaws.com",
-  "s3.us-west-2.amazonaws.com",
-]);
 
 interface NotionBlockNode {
   id: string;
@@ -71,22 +68,6 @@ function loadEnvWithLocalFallback() {
   loadEnvFile(envPath, false);
   // Fallback: .env.local (only if key is missing)
   loadEnvFile(envLocalPath, false);
-}
-
-function normalizeImageUrlForCache(imageUrl: string): string {
-  try {
-    const parsed = new URL(imageUrl);
-    const base = `${parsed.origin}${parsed.pathname}`;
-
-    // Notion presigned URLs rotate query parameters periodically.
-    if (NOTION_SIGNED_IMAGE_HOSTS.has(parsed.hostname)) {
-      return base;
-    }
-
-    return parsed.search ? `${base}${parsed.search}` : base;
-  } catch {
-    return imageUrl;
-  }
 }
 
 function extractImageUrls(blocks: unknown[]): string[] {
@@ -385,27 +366,23 @@ export async function downloadNotionImages(): Promise<void> {
     }
 
     // 정규화 키 기준으로 그룹화 (presigned URL 변경 대응)
-    const imageGroups = new Map<string, Set<string>>();
+    const imageGroups = new Map<string, string>();
     for (const url of allImageUrls) {
-      const cacheKey = normalizeImageUrlForCache(url);
-      const group = imageGroups.get(cacheKey) ?? new Set<string>();
-      group.add(url);
-      imageGroups.set(cacheKey, group);
+      imageGroups.set(imageSource(url).key, url);
     }
     console.log(`Found ${imageGroups.size} unique images`);
 
     // 이미지 다운로드
     let successCount = 0;
     let failureCount = 0;
-    const availableFiles = new Set<string>();
+    let missingRequired = 0;
+    const imageMap: Record<string, string> = {};
 
     const pendingImages = Array.from(imageGroups.entries());
     let nextImage = 0;
     const downloadWorker = async () => {
       while (nextImage < pendingImages.length) {
-        const [cacheKey, urls] = pendingImages[nextImage++];
-        const sourceUrl = urls.values().next().value;
-        if (!sourceUrl) continue;
+        const [cacheKey, sourceUrl] = pendingImages[nextImage++];
 
         const filename = generateImageFilename(cacheKey);
         const filePath = path.join(IMAGES_DIR, filename);
@@ -414,7 +391,7 @@ export async function downloadNotionImages(): Promise<void> {
         if (fs.existsSync(filePath)) {
           try {
             await sharp(filePath).metadata();
-            availableFiles.add(filename);
+            imageMap[cacheKey] = `/images/notion/${filename}`;
             console.log(`⏭ Skipping existing: ${filename}`);
             continue;
           } catch {
@@ -427,9 +404,10 @@ export async function downloadNotionImages(): Promise<void> {
         const success = await downloadImage(sourceUrl, filename);
         if (success) {
           successCount++;
-          availableFiles.add(filename);
+          imageMap[cacheKey] = `/images/notion/${filename}`;
         } else {
           failureCount++;
+          if (imageSource(sourceUrl).requiresLocal) missingRequired++;
         }
       }
     };
@@ -444,32 +422,12 @@ export async function downloadNotionImages(): Promise<void> {
       `⏭ Skipped: ${imageGroups.size - successCount - failureCount}`,
     );
 
-    // 이미지 맵 파일 생성 (URL -> 로컬 경로)
-    const imageMap: Record<string, string> = {};
-    for (const [cacheKey, urls] of imageGroups) {
-      const filename = generateImageFilename(cacheKey);
-
-      // 성공적으로 다운로드된 이미지만 맵에 추가
-      if (availableFiles.has(filename)) {
-        const localPath = `/images/notion/${filename}`;
-        imageMap[cacheKey] = localPath;
-
-        // 기존 호환성: 원본 URL 키도 함께 유지
-        for (const url of urls) {
-          imageMap[url] = localPath;
-        }
-      }
-    }
-
     const mapPath = path.join(process.cwd(), "lib", "image-map.json");
     await ensureDirExists(path.dirname(mapPath));
     fs.writeFileSync(mapPath, JSON.stringify(imageMap, null, 2));
     console.log(`Image map created: ${mapPath}`);
-    // Keep successful local mappings even if one remote image is unavailable.
-    if (failureCount > 0)
-      throw new Error(
-        `Failed to download ${failureCount} image(s); successful images were cached.`,
-      );
+    if (missingRequired > 0)
+      throw new Error(`Could not save ${missingRequired} expiring image(s) locally.`);
     console.log("Image download completed!");
   } catch (error) {
     console.error("Error downloading images:", error);

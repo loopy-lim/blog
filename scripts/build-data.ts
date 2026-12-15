@@ -162,4 +162,6 @@ export async function buildData() {
 }
 
 // 스크립트로 실행될 때
-buildData().catch(console.error)
+buildData().catch(() => {
+  process.exitCode = 1
+})

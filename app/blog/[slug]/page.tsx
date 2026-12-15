@@ -31,12 +31,7 @@ function safeGetLocalImagePath(
   imageUrl: string | null | undefined,
 ): string | null {
   if (!imageUrl) return null;
-  try {
-    return getLocalImagePath(imageUrl);
-  } catch (error) {
-    console.error("Error resolving cover image path:", imageUrl, error);
-    return null;
-  }
+  return getLocalImagePath(imageUrl) ?? null;
 }
 
 export async function generateStaticParams() {

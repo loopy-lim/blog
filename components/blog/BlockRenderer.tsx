@@ -221,16 +221,8 @@ export async function BlockRenderer({
           ? block.image.external.url
           : block.image.file.url;
       const caption = block.image.caption[0]?.plain_text;
-      let imageUrl: string;
-
-      try {
-        imageUrl = getLocalImagePath(originalImageUrl);
-      } catch (error) {
-        console.error(
-          "Error resolving local image path:",
-          originalImageUrl,
-          error,
-        );
+      const imageUrl = getLocalImagePath(originalImageUrl);
+      if (!imageUrl) {
         return (
           <figure className="my-10 space-y-4 sm:my-16">
             <div className="border-border bg-surface-alt text-muted rounded-lg border p-8 text-sm font-bold">
