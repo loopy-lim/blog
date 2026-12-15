@@ -9,7 +9,6 @@ import {
 } from "@/lib/static-data";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { ReadingTools } from "@/components/blog/ReadingTools";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
@@ -90,7 +89,6 @@ export default async function BlogPostPage({ params }: Props) {
           { name: title, url },
         ]}
       />
-      <ReadingProgress key={slug} />
       <Link href="/blog" className="text-link mb-4">
         <ChevronLeft size={16} aria-hidden="true" />
         전체 글

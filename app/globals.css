@@ -63,7 +63,14 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
-    scrollbar-gutter: stable;
+  }
+  @media (scripting: enabled) and (forced-colors: none) {
+    html {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
   }
   body {
     min-height: 100vh;
@@ -107,8 +114,7 @@
 }
 
 @layer components {
-  .nav-glass,
-  .reading-return {
+  .nav-glass {
     background: color-mix(in srgb, var(--background) 72%, transparent);
     border-color: color-mix(in srgb, var(--border) 80%, transparent);
     /* Standard declaration last so CSS optimization keeps both browser variants. */
@@ -202,13 +208,27 @@
     background: var(--surface);
     border: 1px solid var(--border);
   }
-  .reading-progress {
-    position: fixed;
-    inset: 0 auto auto 0;
-    height: 2px;
-    background: var(--accent);
-    z-index: 60;
-    transform-origin: left;
+  .scroll-indicator {
+    display: none;
+  }
+  @media (scripting: enabled) and (forced-colors: none) {
+    .scroll-indicator {
+      display: block;
+      position: fixed;
+      top: 4px;
+      right: 3px;
+      z-index: 60;
+      width: 4px;
+      border-radius: 999px;
+      background: var(--muted);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 220ms ease-out;
+    }
+    .scroll-indicator[data-visible] {
+      opacity: 0.65;
+      transition-duration: 80ms;
+    }
   }
   .image-zoom-hint,
   .image-zoom-close {
@@ -529,8 +549,7 @@
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
-  .nav-glass,
-  .reading-return {
+  .nav-glass {
     background: var(--background);
   }
 }

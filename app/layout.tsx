@@ -2,6 +2,7 @@ import "./globals.css";
 import { siteConfig } from "@/site.config";
 import { WebsiteJsonLd } from "@/components/seo/JsonLd";
 import { Navbar } from "@/components/layout/Navbar";
+import { ScrollIndicator } from "@/components/layout/ScrollIndicator";
 import TopLoader from "@/components/layout/TopLoader";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { themeInitScript } from "@/lib/theme";
@@ -103,6 +104,7 @@ export default function RootLayout({
           gtmId={process.env.NEXT_PUBLIC_GTM_ID}
         />
         <TopLoader />
+        <ScrollIndicator />
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main id="main-content" tabIndex={-1} className="w-full flex-1">
