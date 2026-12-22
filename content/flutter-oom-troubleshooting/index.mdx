@@ -5,6 +5,10 @@ description: "Crashlytics → DevTools 프로파일링 → 가설 검증으로 F
 publishedAt: "2026-02-27"
 tags: ["Flutter","Performance"]
 category: "개발"
+result:
+  label: "메모리 피크"
+  before: "1.5GB"
+  after: "700MB"
 ---
 
 > **TL;DR**: Flutter 앱에서 이미지 캐싱으로 인한 OOM 크래시를 Crashlytics → DevTools 프로파일링 → 가설 검증 사이클로 해결했다. 다운샘플링 + LRU 캐시 + 임계치 모니터링 조합으로 **메모리 피크 1.5GB → 700MB (53% 절감)**, 저사양 기기 OOM 크래시 **0건** 달성.

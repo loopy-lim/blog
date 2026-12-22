@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { measureRatios } from "./post-visual";
 import { getArticle, getStaticDatabase, parseArticle } from "./static-data";
 
 const header = `---
@@ -36,4 +37,13 @@ test("public metadata, content and local figures agree", async () => {
     }
   }
   assert.equal(getArticle("../package.json"), undefined);
+});
+
+test("declared results compare values of one measurement family", async () => {
+  const { posts } = await getStaticDatabase();
+  const results = posts.flatMap(({ result }) => (result ? [result] : []));
+  assert.ok(results.length > 0);
+  for (const { label, before, after } of results) {
+    assert.ok(measureRatios(before, after), `${label}: ${before} → ${after}`);
+  }
 });

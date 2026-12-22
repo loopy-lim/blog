@@ -3,6 +3,7 @@ import path from "node:path";
 import { cache } from "react";
 import { parse } from "yaml";
 import { z } from "zod";
+import { readingMinutes } from "./reading-time";
 
 const metadata = z
   .object({
@@ -22,10 +23,19 @@ const metadata = z
     series: z.string().optional(),
     seriesOrder: z.number().int().positive().optional(),
     draft: z.boolean().optional(),
+    result: z
+      .object({
+        label: z.string().trim().min(1),
+        before: z.string().trim().min(1),
+        after: z.string().trim().min(1),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
 export type PostData = z.infer<typeof metadata>;
+export type Article = { post: PostData; minutes: number };
 const root = path.join(process.cwd(), "content");
 
 export function parseArticle(slug: string, source: string) {
@@ -57,6 +67,13 @@ const articles = cache(() => {
 export async function getStaticDatabase() {
   const posts = articles().map(({ post }) => post);
   return { posts, lastUpdated: posts[0].publishedAt };
+}
+
+export function publishedArticles(): Article[] {
+  return articles().map(({ post, body }) => ({
+    post,
+    minutes: readingMinutes(body),
+  }));
 }
 
 export function getArticle(slug: string) {

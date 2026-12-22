@@ -37,8 +37,16 @@ draft: true
 - `title`, `description`, `publishedAt`은 필수입니다. `id`는 생략하면 폴더 이름을 사용합니다. 기존 Notion 글은 원래 ID를 유지합니다.
 - `draft: true`인 글은 홈, 검색, 상세 경로, RSS, 사이트맵, OG 생성 대상에서 빠집니다. 공개하려면 본문 검토 후 `draft`를 제거하세요.
 - 연재는 `series` 이름으로 묶입니다. `seriesOrder`가 있는 글을 먼저 순서대로 보여주고 나머지는 발행일순으로 정렬합니다.
+- 측정한 결과가 있는 글은 `result`에 `label`, `before`, `after`를 적습니다. 홈의 대표 타일과 글 머리말이 같은 기준선으로 전후를 보여줍니다. 본문에 이미 적은 수치만 쓰고, 앞뒤 단위는 같은 계열이어야 합니다.
 - 사진과 도표는 `public/media/`에 둡니다. `Figure`는 확대와 캡션을 지원합니다. 표, 목록, 코드 블록은 Markdown 문법을 사용합니다. `##`와 `###`는 목차에 표시됩니다. 이전한 글의 `<a id="..." />`는 기존 링크를 위한 앵커입니다.
 - 글 전용 시각화는 `components/blog/ArticleFigures.tsx`에서 정의하고 `components/blog/ArticleBody.tsx`에 등록합니다. 원문에 없는 측정값을 추가하지 않습니다.
+
+```yaml
+result:
+  label: "배포 시간"
+  before: "13분"
+  after: "6분 39초"
+```
 
 ## 검증 및 빌드
 

@@ -1,7 +1,6 @@
 import { Suspense } from "react";
-import { getStaticDatabase } from "@/lib/static-data";
+import { publishedArticles } from "@/lib/static-data";
 import { BlogArchive } from "@/components/blog/BlogArchive";
-import { formatDateString } from "@/lib/utils";
 import { siteConfig } from "@/site.config";
 import type { Metadata } from "next";
 
@@ -73,22 +72,13 @@ function PostListSkeleton() {
 
 async function PostList() {
   try {
-    const blogData = await getStaticDatabase();
+    const blogData = publishedArticles();
 
     return (
       <BlogArchive
-        posts={blogData.posts.map((post) => ({
-          id: post.id,
-          title: post.title,
-          slug: post.slug,
-          description: post.description,
-          tags: post.tags,
-          category: post.category,
-          series: post.series,
-          publishedAt: post.publishedAt,
-          publishedAtLabel: post.publishedAt
-            ? formatDateString(post.publishedAt)
-            : "Recent",
+        posts={blogData.map(({ post, minutes }) => ({
+          ...post,
+          minutes,
         }))}
       />
     );

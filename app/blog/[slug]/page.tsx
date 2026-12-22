@@ -3,16 +3,17 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import {
   getArticle,
-  getStaticDatabase,
+  publishedArticles,
   relatedPosts,
   seriesPosts,
+  type Article,
+  type PostData,
 } from "@/lib/static-data";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { PostHeader } from "@/components/blog/PostHeader";
 import { TableOfContents } from "@/components/blog/TableOfContents";
-import { ReadingTools } from "@/components/blog/ReadingTools";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
-import { formatDateString } from "@/lib/utils";
 import { siteConfig } from "@/site.config";
 
 interface Props {
@@ -20,7 +21,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return (await getStaticDatabase()).posts.map(({ slug }) => ({ slug }));
+  return publishedArticles().map(({ post }) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -57,19 +58,24 @@ export default async function BlogPostPage({ params }: Props) {
   const article = getArticle(slug);
   if (!article) notFound();
   const { post, body } = article;
+  const articles = publishedArticles();
+  const current = articles.find(({ post: { id } }) => id === post.id);
+  if (!current) notFound();
+  const posts = articles.map(({ post: data }) => data);
   const { title, description, publishedAt, series } = post;
-  const { posts } = await getStaticDatabase();
-  const parts = series ? seriesPosts(posts, series) : [];
-  const position = parts.findIndex((part) => part.id === post.id);
+  const parts = series
+    ? seriesPosts(posts, series)
+        .map((part) => articles.find(({ post: data }) => data.id === part.id))
+        .filter((part): part is Article => !!part)
+    : [];
+  const position = parts.findIndex((part) => part.post.id === post.id);
   const related =
     parts.length > 1
-      ? [parts[position + 1], parts[position - 1]].filter(Boolean)
+      ? [parts[position + 1]?.post, parts[position - 1]?.post].filter(
+          (part): part is PostData => !!part,
+        )
       : relatedPosts(posts, post);
   const url = `${siteConfig.url}/blog/${slug}/`;
-  const minutes = Math.max(
-    1,
-    Math.ceil(body.replace(/<[^>]+>|\s/g, "").length / 500),
-  );
   return (
     <div className="page-width max-w-[60rem] pt-5 pb-16 sm:pt-10">
       <BlogPostingJsonLd
@@ -95,23 +101,11 @@ export default async function BlogPostPage({ params }: Props) {
       </Link>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_200px] xl:gap-16">
         <article className="mx-auto w-full max-w-[44rem] min-w-0">
-          <header className="mb-7 border-b pb-4 sm:mb-10">
-            <div className="text-muted mb-4 flex flex-wrap items-center gap-3 text-sm">
-              {series && (
-                <span className="text-accent">
-                  {series} · {position + 1}편
-                </span>
-              )}
-              <time dateTime={publishedAt}>
-                {formatDateString(publishedAt)}
-              </time>
-              {!series && <span>{post.tags.join(" · ")}</span>}
-            </div>
-            <h1 className="text-[1.8rem] leading-[1.35] font-bold tracking-[-.035em] text-balance sm:text-[2.5rem]">
-              {title}
-            </h1>
-            <ReadingTools key={slug} minutes={minutes} />
-          </header>
+          <PostHeader
+            post={post}
+            minutes={current.minutes}
+            parts={parts}
+          />
           <div className="mb-8 lg:hidden">
             <TableOfContents collapsible />
           </div>
@@ -120,7 +114,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
           <RelatedPosts
             posts={related}
-            nextId={parts[position + 1]?.id}
+            nextId={parts[position + 1]?.post.id}
             series={parts.length > 1 ? series : undefined}
           />
           <Link href="/blog" className="text-link mt-10">

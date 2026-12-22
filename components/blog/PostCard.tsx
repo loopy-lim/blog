@@ -6,10 +6,10 @@ export interface PostSummary {
   slug: string;
   description?: string;
   publishedAt?: string;
-  publishedAtLabel?: string;
   tags?: string[];
   category?: string;
   series?: string;
+  minutes?: number;
 }
 
 export function PostCard({ post }: { post: PostSummary }) {
@@ -19,12 +19,14 @@ export function PostCard({ post }: { post: PostSummary }) {
         href={`/blog/${post.slug}`}
         className="group grid gap-2 py-6 sm:grid-cols-[7rem_1fr] sm:gap-6 sm:py-8"
       >
-        <time
-          className="text-muted pt-1 text-sm tabular-nums"
-          dateTime={post.publishedAt}
-        >
-          {post.publishedAtLabel}
-        </time>
+        <p className="text-muted flex flex-wrap gap-x-2 pt-1 font-mono text-[0.8125rem] tabular-nums sm:block">
+          <time dateTime={post.publishedAt} className="text-foreground">
+            {post.publishedAt?.replaceAll("-", ".")}
+          </time>
+          {post.minutes && (
+            <span className="sm:mt-0.5 sm:block">{post.minutes}분</span>
+          )}
+        </p>
         <div className="min-w-0">
           <h3 className="group-hover:text-accent text-xl leading-snug font-bold tracking-tight transition-colors">
             {post.title}
