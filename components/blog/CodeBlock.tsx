@@ -35,7 +35,7 @@ export function CodeBlock({ html, code, language }: CodeBlockProps) {
   };
 
   return (
-    <div className="group border-border bg-surface-alt relative my-8 overflow-hidden rounded-lg border">
+    <div className="group border-border bg-surface dark:bg-surface-alt relative my-8 overflow-hidden rounded-lg border">
       <div className="bg-surface border-border text-muted flex items-center justify-between border-b px-4 py-1 text-xs">
         <span>{language}</span>
         <button

@@ -1,5 +1,11 @@
 import { createHighlighter } from 'shiki'
 
+// Token colors that fall below 4.5:1 on the code surface in each theme.
+const colorReplacements = {
+  'github-light': { '#e36209': '#b45309' },
+  'github-dark': { '#6a737d': '#8c959f' },
+}
+
 let highlighterPromise: ReturnType<typeof createHighlighter> | null = null
 
 export async function getCachedHighlighter() {
@@ -21,6 +27,7 @@ export async function highlightCode(code: string, lang: string) {
     themes: {
       light: 'github-light',
       dark: 'github-dark',
-    }
+    },
+    colorReplacements,
   })
 }
