@@ -8,7 +8,6 @@ export interface PostSummary {
   publishedAt?: string;
   publishedAtLabel?: string;
   tags?: string[];
-  coverImage?: string;
   category?: string;
   series?: string;
 }

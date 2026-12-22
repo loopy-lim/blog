@@ -437,38 +437,6 @@
   [data-theme="dark"] .shiki span {
     color: var(--shiki-dark) !important;
   }
-  .hero-dots::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--accent) 24%, transparent) 1.1px,
-      transparent 1.1px
-    );
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse at 70% 35%, black 10%, transparent 75%);
-  }
-  .hero-dots::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--accent) 85%, transparent) 1.8px,
-      transparent 1.8px
-    );
-    background-size: 24px 24px;
-    mask-image: radial-gradient(
-      200px circle at var(--pointer-x, 75%) var(--pointer-y, 40%),
-      black 10%,
-      transparent 80%
-    );
-    opacity: 0;
-    transition: opacity 200ms ease;
-  }
-  .hero-dots[data-active="true"]::after {
-    opacity: 1;
-  }
-  .dot-card::before,
   .toc-link::before {
     content: "";
     position: absolute;
@@ -481,49 +449,12 @@
       opacity 160ms ease,
       transform 160ms ease;
   }
-  .dot-card::before {
-    left: -12px;
-    top: 50%;
-    transform: translateY(-50%) scale(0.5);
-  }
-  .dot-card:is(:hover, :focus-visible)::before {
-    opacity: 1;
-    transform: translateY(-50%) scale(1);
-  }
-  .dot-card-title {
-    transition: color 160ms ease;
-  }
-  .dot-card:is(:hover, :focus-visible) .dot-card-title {
-    color: var(--accent);
-  }
   .toc-link::before {
     left: 3px;
     top: 1.3rem;
   }
   .toc-link[aria-current="location"]::before {
     opacity: 1;
-  }
-  .post-visual::before {
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--accent) 25%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 8px 8px;
-  }
-  .post-visual::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    mask-image: linear-gradient(to right, transparent 40%, black);
-  }
-  .note-corner {
-    transition:
-      width 200ms ease,
-      height 200ms ease;
-  }
-  .hero-note:is(:hover, :focus-visible) .note-corner {
-    width: 1.5rem;
-    height: 1.5rem;
   }
   .section-dots {
     height: 0.5rem;
@@ -579,9 +510,6 @@
   .image-zoom-dialog::backdrop {
     animation: none !important;
   }
-  .hero-dots::after {
-    display: none;
-  }
   html {
     scroll-behavior: auto;
   }
@@ -591,11 +519,5 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .hero-dots::after {
-    display: none;
   }
 }
