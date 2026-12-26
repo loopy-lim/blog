@@ -3,7 +3,7 @@
   <channel>
     <title>임채승</title>
     <link>https://blog.ll3.kr</link>
-    <description>개발자 임채승의 개발 기록. 제품 상태와 실패 흐름, 성능 문제 재현, 실제 배포까지 확인한 판단과 배움을 공유합니다.</description>
+    <description>임채승(loopy)의 개발 블로그. 프론트엔드에서 시작해 JavaScript 런타임과 시스템이 동작하는 원리를 직접 구현하고 실험하며 배운 것을 씁니다.</description>
     <language>ko-KR</language>
     <lastBuildDate>Sun, 29 Mar 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://blog.ll3.kr/feed.xml" rel="self" type="application/rss+xml"/>
@@ -13,6 +13,9 @@
     <guid isPermaLink="true">https://blog.ll3.kr/blog/rust-test262-week2-runner-flow</guid>
     <description>테스트 파일을 읽는 분석기에 실행기를 붙였습니다. 언제 테스트를 건너뛰고, 어떤 결과를 통과로 볼지 정리했습니다.</description>
     <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
+    <category>JavaScript</category>
+    <category>Rust</category>
+    <category>test262</category>
     <enclosure url="https://blog.ll3.kr/images/og/rust-test262-week2-runner-flow.jpg" type="image/jpeg" length="60608"/>
   </item>
   <item>
@@ -21,6 +24,9 @@
     <guid isPermaLink="true">https://blog.ll3.kr/blog/rust-test262-week1-frontmatter-parser</guid>
     <description>Rust로 test262를 공부하며 1주차에는 frontmatter metadata를 읽는 작은 분석기부터 만들었다.</description>
     <pubDate>Mon, 16 Mar 2026 00:00:00 GMT</pubDate>
+    <category>JavaScript</category>
+    <category>Rust</category>
+    <category>test262</category>
     <enclosure url="https://blog.ll3.kr/images/og/rust-test262-week1-frontmatter-parser.jpg" type="image/jpeg" length="54026"/>
   </item>
   <item>
@@ -29,6 +35,9 @@
     <guid isPermaLink="true">https://blog.ll3.kr/blog/why-i-study-rust-javascript-engine-and-test262</guid>
     <description>프론트엔드 개발자로 일하면서 익숙하게 써온 JavaScript를, 이번에는 런타임·메모리 모델·GC·test262 관점에서 Rust와 함께 다시 공부해보려 합니다. 왜 이 공부를 시작하는지, 어디까지를 목표로 삼는지, 그리고 의도적으로 배제하는 범위까지 정리한 출발점입니다.</description>
     <pubDate>Wed, 11 Mar 2026 00:00:00 GMT</pubDate>
+    <category>JavaScript</category>
+    <category>Rust</category>
+    <category>test262</category>
     <category>AI</category>
     <enclosure url="https://blog.ll3.kr/images/og/why-i-study-rust-javascript-engine-and-test262.jpg" type="image/jpeg" length="62539"/>
   </item>

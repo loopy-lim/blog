@@ -5,12 +5,11 @@ import { siteConfig } from "@/site.config";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "기술적인 도전, 배움의 기록, 그리고 일상의 생각들을 공유합니다.",
+  title: "전체 글",
+  description: siteConfig.description,
   openGraph: {
-    title: `Blog | ${siteConfig.title}`,
-    description:
-      "기술적인 도전, 배움의 기록, 그리고 일상의 생각들을 공유합니다.",
+    title: `전체 글 | ${siteConfig.title}`,
+    description: siteConfig.description,
     url: `${siteConfig.url}/blog/`,
     siteName: siteConfig.title,
     locale: "ko_KR",
@@ -26,9 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Blog | ${siteConfig.title}`,
-    description:
-      "기술적인 도전, 배움의 기록, 그리고 일상의 생각들을 공유합니다.",
+    title: `전체 글 | ${siteConfig.title}`,
+    description: siteConfig.description,
     images: ["/images/og/default.jpg"],
   },
   alternates: {

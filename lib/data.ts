@@ -21,13 +21,15 @@ export interface CaseStudy {
 export const resume = {
   basics: {
     name: "임채승",
-    label: "개발자",
+    label: "소프트웨어 엔지니어",
     email: "cotmd6203@naver.com",
     github: "https://github.com/loopy-lim",
-    shortSummary: "복잡한 상태를, 명확한 사용자 경험으로",
-    summary: "상태와 실패 조건을 나누고, 실제 환경에서 결과를 확인합니다.",
-    about:
-      "React·TypeScript와 Next.js, Flutter 환경에서 복잡한 비즈니스 요구사항을 제품 UI의 상태와 사용자 흐름으로 구조화해 왔습니다. 문제 조건을 재현해 원인을 나누고, 구현 뒤 같은 기기와 빌드·배포 경로에서 결과를 확인합니다.",
+    shortSummary: "직접 만들어 보면 질문이 달라집니다.",
+    about: [
+      "안녕하세요. 임채승입니다. 온라인에서는 loopy라는 이름을 씁니다. 웹과 모바일에서 사람들이 쓰는 제품을 만들고 있어요.",
+      "채팅방을 스크롤하다 앱이 꺼졌을 때, 처음엔 사진이 너무 많아서라고 생각했어요. 그런데 사진 한 장을 작게 만들어도 메모리는 계속 늘었어요. 그제야 ‘한 번 본 사진은 언제 메모리에서 사라질까?’가 궁금해졌습니다.",
+      "매일 쓰는 JavaScript도 그랬어요. 코드 한 줄이 어떻게 실행되는지 알고 싶어 Rust로 작은 테스트 실행기를 만들었어요. 막상 만들어 보니 오류가 나야 통과하는 테스트부터 이해해야 했습니다.",
+    ],
   },
   principles: [
     {

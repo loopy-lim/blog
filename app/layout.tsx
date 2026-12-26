@@ -26,7 +26,10 @@ export const metadata = {
   keywords: [
     "임채승",
     "기술 블로그",
-    "개발",
+    "loopy",
+    "프론트엔드",
+    "JavaScript 엔진",
+    "Rust",
     "React",
     "Next.js",
     "Flutter",

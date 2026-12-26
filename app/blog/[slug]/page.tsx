@@ -5,10 +5,10 @@ import {
   getArticle,
   publishedArticles,
   relatedPosts,
-  seriesPosts,
   type Article,
   type PostData,
 } from "@/lib/static-data";
+import { seriesPosts } from "@/lib/timeline";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { PostHeader } from "@/components/blog/PostHeader";

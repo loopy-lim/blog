@@ -42,7 +42,6 @@ export function PostHeader({ post, minutes, parts }: PostHeaderProps) {
                 parts={parts}
                 currentId={post.id}
                 framed={false}
-                layout="stack"
               />
             </div>
           </details>
@@ -51,7 +50,6 @@ export function PostHeader({ post, minutes, parts }: PostHeaderProps) {
               series={series}
               parts={parts}
               currentId={post.id}
-              layout="stack"
             />
           </div>
         </div>

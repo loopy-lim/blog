@@ -5,6 +5,7 @@ export interface PostSummary {
   title: string;
   slug: string;
   description?: string;
+  question?: string;
   publishedAt?: string;
   tags?: string[];
   category?: string;

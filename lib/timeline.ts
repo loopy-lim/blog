@@ -1,4 +1,14 @@
-import { seriesPosts, type Article } from "./static-data";
+import type { Article, PostData } from "./static-data";
+
+export function seriesPosts(posts: PostData[], series: string) {
+  return posts
+    .filter((post) => post.series === series)
+    .sort(
+      (a, b) =>
+        (a.seriesOrder ?? Infinity) - (b.seriesOrder ?? Infinity) ||
+        a.publishedAt.localeCompare(b.publishedAt),
+    );
+}
 
 export type Station =
   | { type: "year"; year: string }
@@ -32,7 +42,13 @@ export function buildStations(articles: Article[]): Station[] {
     if (post.result) {
       const group = [article];
       const next = articles[index + 1];
-      if (next?.post.result && !used.has(next.post.id)) group.push(next);
+      if (
+        next?.post.result &&
+        !next.post.series &&
+        next.post.publishedAt.startsWith(year) &&
+        !used.has(next.post.id)
+      )
+        group.push(next);
       group.forEach((part) => used.add(part.post.id));
       stations.push({ type: "tiles", articles: group });
       continue;

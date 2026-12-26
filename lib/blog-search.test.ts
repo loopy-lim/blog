@@ -15,6 +15,7 @@ const posts = [
     id: "2",
     slug: "flutter",
     title: "Flutter OOM",
+    question: "사진을 줄여도 왜 메모리가 계속 늘까?",
     description: "메모리 성능 개선",
     tags: ["Flutter", "Performance"],
     publishedAt: "2026-03-01",
@@ -34,6 +35,11 @@ test("matches every search word across title, description and tags without case 
     searchPosts(posts, "  FLUTTER   개선 ", "", "newest").map((p) => p.id),
     ["2"],
   );
+});
+test("finds the question displayed on the homepage together with a tag", () => {
+  assert.deepEqual(searchPosts(posts, "사진을 줄여도", "Flutter", "newest"), [
+    posts[1],
+  ]);
 });
 test("combines the selected tag with the search text", () => {
   assert.deepEqual(

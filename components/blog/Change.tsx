@@ -4,32 +4,10 @@ interface ChangeProps {
   label: string;
   before: string;
   after: string;
-  size?: "row" | "tile";
 }
 
-const scale = {
-  row: {
-    gap: "gap-1.5",
-    line: "grid grid-cols-[2.75rem_4.25rem_1fr] items-center gap-x-2",
-    value: "text-[0.8125rem] font-mono",
-    track: "h-2",
-  },
-  tile: {
-    gap: "gap-3",
-    line: "grid grid-cols-[2.75rem_1fr] items-baseline gap-x-3",
-    value: "text-xl font-bold tracking-tight sm:text-2xl",
-    track: "h-3",
-  },
-} as const;
-
-export function Change({
-  label,
-  before,
-  after,
-  size = "row",
-}: ChangeProps) {
+export function Change({ label, before, after }: ChangeProps) {
   const ratios = measureRatios(before, after);
-  const s = scale[size];
   const levels = [
     {
       stage: "변경 전",
@@ -49,26 +27,26 @@ export function Change({
   return (
     <figure aria-label={`${label} ${before}에서 ${after}로`}>
       <figcaption className="text-muted text-xs">{label}</figcaption>
-      <div className={`mt-2 grid ${s.gap}`}>
+      <div className="mt-2 grid gap-2">
         {levels.map((level) => (
-          <div key={level.stage}>
-            <p className={s.line}>
-              <span className="text-muted text-xs">{level.stage}</span>
-              <span className={`tabular-nums ${s.value} ${level.tone}`}>
-                {level.value}
-              </span>
-            </p>
-            <div
-              aria-hidden="true"
-              className={`bg-surface-alt mt-1.5 w-full ${s.track}`}
+          <div
+            key={level.stage}
+            className="grid grid-cols-[2.75rem_4.25rem_1fr] items-center gap-2"
+          >
+            <span className="text-muted text-xs">{level.stage}</span>
+            <span
+              className={`font-mono text-[0.8125rem] tabular-nums ${level.tone}`}
             >
-              {level.ratio !== undefined && (
+              {level.value}
+            </span>
+            {level.ratio !== undefined && (
+              <div aria-hidden="true" className="bg-surface-alt h-2">
                 <div
                   className={`h-full ${level.bar}`}
                   style={{ width: `${level.ratio * 100}%` }}
                 />
-              )}
-            </div>
+              </div>
+            )}
           </div>
         ))}
       </div>

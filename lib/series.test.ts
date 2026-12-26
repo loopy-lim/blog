@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { seriesPosts, type PostData } from "./static-data";
+import type { PostData } from "./static-data";
+import { seriesPosts } from "./timeline";
 import { searchPosts } from "./blog-search";
 
 function part(id: string, seriesOrder?: number): PostData {

@@ -20,6 +20,7 @@ const metadata = z
     publishedAt: z.iso.date(),
     tags: z.array(z.string()).default([]),
     category: z.string().optional(),
+    question: z.string().trim().min(1).optional(),
     series: z.string().optional(),
     seriesOrder: z.number().int().positive().optional(),
     draft: z.boolean().optional(),
@@ -78,16 +79,6 @@ export function publishedArticles(): Article[] {
 
 export function getArticle(slug: string) {
   return articles().find(({ post }) => post.slug === slug);
-}
-
-export function seriesPosts(posts: PostData[], series: string) {
-  return posts
-    .filter((post) => post.series === series)
-    .sort(
-      (a, b) =>
-        (a.seriesOrder ?? Infinity) - (b.seriesOrder ?? Infinity) ||
-        a.publishedAt.localeCompare(b.publishedAt),
-    );
 }
 
 export function relatedPosts(posts: PostData[], current: PostData) {

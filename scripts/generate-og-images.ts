@@ -11,7 +11,7 @@ for (const post of [
   ...posts,
   {
     slug: "default",
-    title: "개발 기록",
+    title: siteConfig.headline,
     publishedAt: "",
     category: "",
     series: "",

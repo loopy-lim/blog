@@ -1,8 +1,9 @@
 export const siteConfig = {
   title: process.env.NEXT_PUBLIC_AUTHOR_NAME || "임채승",
   author: process.env.NEXT_PUBLIC_AUTHOR_NAME || "임채승",
+  headline: "만들면서 배웁니다.",
   description:
-    "개발자 임채승의 개발 기록. 제품 상태와 실패 흐름, 성능 문제 재현, 실제 배포까지 확인한 판단과 배움을 공유합니다.",
+    "임채승(loopy)의 개발 블로그. 프론트엔드에서 시작해 JavaScript 런타임과 시스템이 동작하는 원리를 직접 구현하고 실험하며 배운 것을 씁니다.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://blog.ll3.kr",
   ogImage: "/og-image.jpg",
   links: {

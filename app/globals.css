@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../node_modules/@unikit-bridge/ui/src";
+@custom-variant web (&:where(:root, :root *));
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -41,6 +43,13 @@
 }
 
 @theme inline {
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--background);
+  --color-muted-foreground: var(--muted);
+  --color-accent-foreground: var(--background);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
@@ -76,12 +85,7 @@
     min-height: 100vh;
     background: var(--background);
     color: var(--foreground);
-    font-family:
-      "Pretendard",
-      -apple-system,
-      BlinkMacSystemFont,
-      system-ui,
-      sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     line-height: 1.6;
   }
@@ -192,6 +196,7 @@
   }
   .text-link {
     display: inline-flex;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     align-items: center;
     gap: 0.5rem;

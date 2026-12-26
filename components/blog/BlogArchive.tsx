@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
+import { Button, Input, Kbd } from "@unikit-bridge/ui/core";
+import type { BridgeTextInputRef } from "@unikit-bridge/ui/primitives";
 import { PostCard, type PostSummary } from "./PostCard";
 import { searchPosts } from "@/lib/blog-search";
 
@@ -9,7 +11,7 @@ export function BlogArchive({ posts }: { posts: PostSummary[] }) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("");
   const [order, setOrder] = useState<"newest" | "oldest">("newest");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<BridgeTextInputRef>(null);
   const tags = [...new Set(posts.flatMap((post) => post.tags ?? []))].sort();
   const results = searchPosts(posts, query, tag, order);
 
@@ -45,49 +47,50 @@ export function BlogArchive({ posts }: { posts: PostSummary[] }) {
     <div>
       <div role="search" aria-label="글 검색" className="relative mb-5">
         <label htmlFor="post-search" className="sr-only">
-          제목, 내용, 태그 검색
+          제목, 요약, 태그 검색
         </label>
         <Search
           size={18}
           aria-hidden="true"
           className="text-muted pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
         />
-        <input
+        <Input
           ref={inputRef}
-          id="post-search"
+          nativeID="post-search"
           type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChangeText={setQuery}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.preventDefault();
               setQuery("");
             }
           }}
-          placeholder="제목, 내용, 태그로 검색"
+          placeholder="제목, 요약, 태그로 검색"
           aria-controls="archive-results"
           autoComplete="off"
-          className="border-border bg-surface text-foreground placeholder:text-muted focus:border-foreground h-12 w-full rounded-lg border pr-14 pl-12 text-sm [&::-webkit-search-cancel-button]:appearance-none"
+          className="bg-surface dark:bg-surface web:transition-colors h-12 rounded-lg pr-14 pl-12 [&::-webkit-search-cancel-button]:appearance-none"
         />
         {query ? (
-          <button
-            type="button"
-            aria-label="검색어 지우기"
-            onClick={() => {
+          <Button
+            variant="ghost"
+            size="icon"
+            accessibilityLabel="검색어 지우기"
+            onPress={() => {
               setQuery("");
               inputRef.current?.focus();
             }}
-            className="text-muted hover:text-foreground absolute top-0.5 right-0.5 flex size-11 items-center justify-center rounded-lg"
+            className="text-muted web:transition-colors absolute top-0.5 right-0.5 size-11"
           >
             <X size={16} aria-hidden="true" />
-          </button>
+          </Button>
         ) : (
-          <kbd
-            aria-hidden="true"
-            className="border-border text-muted pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 rounded border px-1.5 text-xs"
+          <Kbd
+            aria-hidden={true}
+            className="bg-surface-alt absolute top-1/2 right-4 -translate-y-1/2 border"
           >
             /
-          </kbd>
+          </Kbd>
         )}
       </div>
 
@@ -143,13 +146,13 @@ export function BlogArchive({ posts }: { posts: PostSummary[] }) {
                 : "새로운 기록으로 곧 찾아뵙겠습니다."}
             </p>
             {posts.length > 0 && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="text-link mt-4 underline underline-offset-4"
+              <Button
+                variant="link"
+                onPress={resetFilters}
+                className="web:transition-colors mx-auto mt-4 min-h-11 underline"
               >
                 필터 초기화
-              </button>
+              </Button>
             )}
           </div>
         )}

@@ -12,6 +12,7 @@ export function searchPosts<T extends PostSummary>(
       if (tag && !post.tags?.includes(tag)) return false;
       const text = [
         post.title,
+        post.question,
         post.description,
         post.series,
         post.category,

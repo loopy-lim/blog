@@ -65,6 +65,23 @@ test("consecutive measured records share one tile row", () => {
   ]);
 });
 
+test("filtering cannot merge measurements across years or absorb a series", () => {
+  const result = { label: "시간", before: "13분", after: "6분" };
+  const stations = buildStations([
+    article("배포", { result }),
+    article("메모리", { result, publishedAt: "2025-09-01" }),
+    article("2", { result, series: "앱", publishedAt: "2025-02-01" }),
+    article("1", { series: "앱", publishedAt: "2025-01-01" }),
+  ]);
+  assert.deepEqual(shape(stations), [
+    "year 2026",
+    "tiles 배포",
+    "year 2025",
+    "tiles 메모리",
+    "thread 1,2",
+  ]);
+});
+
 test("a single published part stays a regular station", () => {
   const stations = buildStations([
     article("혼자", { series: "미완", publishedAt: "2026-01-05" }),

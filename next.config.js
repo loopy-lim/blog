@@ -3,6 +3,10 @@ const nextConfig = {
   // 완전 정적 사이트로 변경
   output: 'export',
   trailingSlash: true,
+  transpilePackages: ['@unikit-bridge/ui'],
+  experimental: {
+    optimizePackageImports: ['@unikit-bridge/ui/core'],
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },
