@@ -2,29 +2,14 @@
 
 import Link from "next/link";
 import { ItemSequence } from "@unikit-bridge/ui/core";
-import type { Article } from "@/lib/static-data";
+import type { Series, SeriesNavigation } from "@/lib/series";
 
-interface ThreadStripProps {
-  series: string;
-  parts: Article[];
-  currentId?: string;
-  framed?: boolean;
-}
-
-export function ThreadStrip({
-  series,
-  parts,
-  currentId,
-  framed = true,
-}: ThreadStripProps) {
+export function ThreadStrip({ series }: { series: Series | SeriesNavigation }) {
   return (
-    <nav
-      aria-label={`${series} 연재 순서`}
-      className={framed ? "border-border bg-surface rounded-xl border p-5" : undefined}
-    >
+    <nav aria-label={`${series.title} 연재 순서`}>
       <ol className="before:bg-border relative before:absolute before:inset-y-6 before:left-[13.5px] before:w-px">
-        {parts.map(({ post, minutes }, index) => {
-          const current = post.id === currentId;
+        {series.parts.map(({ post, minutes }, index) => {
+          const current = "position" in series && series.position === index + 1;
           return (
             <li key={post.id}>
               <Link

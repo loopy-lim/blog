@@ -24,7 +24,7 @@ function shape(stations: Station[]) {
       case "year":
         return `year ${station.year}`;
       case "thread":
-        return `thread ${station.parts.map(({ post }) => post.id).join(",")}`;
+        return `thread ${station.series.parts.map(({ post }) => post.id).join(",")}`;
       case "tiles":
         return `tiles ${station.articles.map(({ post }) => post.id).join(",")}`;
       case "post":
@@ -34,11 +34,11 @@ function shape(stations: Station[]) {
 }
 
 test("a series becomes one thread in reading order at its latest part", () => {
-  const series = { series: "엔진", category: "연구 노트" };
+  const part = (position: number) => ({ title: "엔진", position });
   const stations = buildStations([
-    article("2주차", { ...series, seriesOrder: 3, publishedAt: "2026-03-29" }),
-    article("1주차", { ...series, seriesOrder: 2, publishedAt: "2026-03-16" }),
-    article("이유", { ...series, seriesOrder: 1, publishedAt: "2026-03-11" }),
+    article("2주차", { series: part(3), publishedAt: "2026-03-29" }),
+    article("1주차", { series: part(2), publishedAt: "2026-03-16" }),
+    article("이유", { series: part(1), publishedAt: "2025-12-31" }),
     article("스터디", { publishedAt: "2025-11-30" }),
   ]);
   assert.deepEqual(shape(stations), [
@@ -70,8 +70,15 @@ test("filtering cannot merge measurements across years or absorb a series", () =
   const stations = buildStations([
     article("배포", { result }),
     article("메모리", { result, publishedAt: "2025-09-01" }),
-    article("2", { result, series: "앱", publishedAt: "2025-02-01" }),
-    article("1", { series: "앱", publishedAt: "2025-01-01" }),
+    article("2", {
+      result,
+      series: { title: "앱", position: 2 },
+      publishedAt: "2025-02-01",
+    }),
+    article("1", {
+      series: { title: "앱", position: 1 },
+      publishedAt: "2025-01-01",
+    }),
   ]);
   assert.deepEqual(shape(stations), [
     "year 2026",
@@ -84,7 +91,10 @@ test("filtering cannot merge measurements across years or absorb a series", () =
 
 test("a single published part stays a regular station", () => {
   const stations = buildStations([
-    article("혼자", { series: "미완", publishedAt: "2026-01-05" }),
+    article("혼자", {
+      series: { title: "미완", position: 1 },
+      publishedAt: "2026-01-05",
+    }),
   ]);
   assert.deepEqual(shape(stations), ["year 2026", "post 혼자"]);
 });

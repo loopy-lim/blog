@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { SeriesMembership } from "@/lib/series";
 
 export interface PostSummary {
   id: string;
@@ -9,7 +10,7 @@ export interface PostSummary {
   publishedAt?: string;
   tags?: string[];
   category?: string;
-  series?: string;
+  series?: SeriesMembership;
   minutes?: number;
 }
 
@@ -38,7 +39,7 @@ export function PostCard({ post }: { post: PostSummary }) {
             </p>
           )}
           <p className="text-muted mt-3 text-xs empty:hidden">
-            {[post.category, post.series, ...(post.tags ?? [])]
+            {[post.category, post.series?.title, ...(post.tags ?? [])]
               .filter(Boolean)
               .join(" · ")}
           </p>

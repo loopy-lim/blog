@@ -14,7 +14,8 @@
 
 1. **폼 의존성 분리.** 블로그는 `@unikit-bridge/ui/core`에서 컴포넌트를 가져온다. 기존 루트와 `/form`은 `react-hook-form`을 불러오므로 이 블로그에서는 쓰지 않는다.
 2. **밑줄형 분류 선택.** `ToggleGroup variant="line"`이 선택 밑줄과 내부 글자색, 최소 44px 터치 영역을 맡는다. `TimelineHome`은 분류 값과 URL을 관리한다.
-3. **연재 목록.** `ItemSequence`가 번호·현재 편·긴 제목을 배치한다. 날짜와 읽기 시간은 `meta`로 전달하고, 좁은 화면에서는 제목 아래에 표시한다. `ThreadStrip`이 `ol`과 링크, `aria-current="page"`를 유지한다.
+3. **연재 목록.** `content/series.ts`에 선언한 순서로 홈 목록, 현재 편, 이전 편과 다음 편을 결정한다. `ItemSequence`가 번호·현재 편·긴 제목을 배치한다. 날짜와 읽기 시간은 `meta`로 전달하고, 좁은 화면에서는 제목 아래에 표시한다. `ThreadStrip`이 `ol`과 링크, `aria-current="page"`를 유지한다.
+4. **읽기 도구.** 연재는 Lucide `Layers`, 목차는 `List`로 구분한다. 모바일에서는 `ArticleDisclosure`의 `ChevronDown`이 열림 상태에 따라 회전한다. 아이콘은 장식으로 숨기고 텍스트로도 기능과 현재 편을 알린다.
 
 아래는 이전 개정의 기록이다. 현재 구현과 다르면 위 기준을 우선한다.
 

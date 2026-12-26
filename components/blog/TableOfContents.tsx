@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DotCluster } from "@/components/ui/DotCluster";
+import { List } from "lucide-react";
+import { ArticleDisclosure } from "./ArticleDisclosure";
 
 interface TOCItem {
   id: string;
@@ -116,16 +117,13 @@ export function TableOfContents({
   );
 
   return collapsible ? (
-    <details className="border-border bg-surface rounded-lg border">
-      <summary className="min-h-11 px-4 py-3 text-sm font-bold">
-        이 글의 목차
-      </summary>
-      <div className="px-4 pb-4">{links}</div>
-    </details>
+    <ArticleDisclosure icon={List} title="이 글의 목차">
+      {links}
+    </ArticleDisclosure>
   ) : (
     <div>
       <h2 className="eyebrow mb-4 flex items-center gap-3">
-        <DotCluster />이 글의 목차
+        <List size={16} aria-hidden="true" />이 글의 목차
       </h2>
       {links}
     </div>

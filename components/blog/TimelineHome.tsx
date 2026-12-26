@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button, ToggleGroup, ToggleGroupItem } from "@unikit-bridge/ui/core";
-import { Search } from "lucide-react";
+import { Layers, Search } from "lucide-react";
 import { Change } from "@/components/blog/Change";
 import { ThreadStrip } from "@/components/blog/ThreadStrip";
 import { buildStations } from "@/lib/timeline";
@@ -85,26 +85,30 @@ export function TimelineHome({ articles }: { articles: Article[] }) {
                 </h2>
               );
             case "thread": {
-              const first = station.parts[0].post;
+              const { series } = station;
+              const first = series.parts[0].post;
               return (
                 <section
-                  key={station.series}
+                  key={series.title}
                   className="border-b pt-3 pb-6 sm:col-start-2 sm:pt-8"
                 >
-                  <p className="text-accent text-sm font-medium">
-                    {first.category} · {station.series} · {station.parts.length}
-                    편
+                  <p className="text-accent flex items-start gap-2 text-sm font-medium">
+                    <Layers
+                      size={16}
+                      className="mt-0.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {first.category && `${first.category} · `}
+                      {series.title} · {series.parts.length}편
+                    </span>
                   </p>
                   {first.question && (
                     <h3 className="mt-2 mb-4 text-[1.5rem] leading-snug font-bold tracking-[-.035em] text-balance sm:text-[1.875rem]">
                       {first.question}
                     </h3>
                   )}
-                  <ThreadStrip
-                    series={station.series}
-                    parts={station.parts}
-                    framed={false}
-                  />
+                  <ThreadStrip series={series} />
                 </section>
               );
             }

@@ -14,7 +14,7 @@ export function searchPosts<T extends PostSummary>(
         post.title,
         post.question,
         post.description,
-        post.series,
+        post.series?.title,
         post.category,
         ...(post.tags ?? []),
       ]

@@ -14,7 +14,7 @@ for (const post of [
     title: siteConfig.headline,
     publishedAt: "",
     category: "",
-    series: "",
+    series: undefined,
   },
 ]) {
   const canvas = createCanvas(1200, 630);
@@ -30,7 +30,7 @@ for (const post of [
   ctx.fillStyle = "#383a40";
   ctx.fillRect(80, 132, 1040, 2);
   ctx.fillStyle = "#a8bdff";
-  ctx.fillText(post.series || post.category || "", 80, 221);
+  ctx.fillText(post.series?.title || post.category || "", 80, 221);
   ctx.fillStyle = "#f6f6f7";
   let size = 72;
   let lines: string[] = [];

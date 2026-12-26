@@ -22,8 +22,6 @@ description: "테스트 파일에서 메타데이터와 본문을 분리합니�
 publishedAt: "2026-03-11"
 tags: [Rust, JavaScript]
 category: "연구 노트"
-series: "Rust로 JavaScript 엔진 이해하기"
-seriesOrder: 4
 draft: true
 ---
 
@@ -36,7 +34,8 @@ draft: true
 
 - `title`, `description`, `publishedAt`은 필수입니다. `id`는 생략하면 폴더 이름을 사용합니다. 기존 Notion 글은 원래 ID를 유지합니다.
 - `draft: true`인 글은 홈, 검색, 상세 경로, RSS, 사이트맵, OG 생성 대상에서 빠집니다. 공개하려면 본문 검토 후 `draft`를 제거하세요.
-- 연재는 `series` 이름으로 묶입니다. `seriesOrder`가 있는 글을 먼저 순서대로 보여주고 나머지는 발행일순으로 정렬합니다.
+- 연재 글을 공개할 때는 [content/series.ts](content/series.ts)의 연재명 아래에 폴더 이름을 읽는 순서대로 적습니다. MDX에 `series`나 `seriesOrder`를 쓰지 않습니다. 홈의 연재 목록과 글의 현재 편·이전 편·다음 편은 모두 이 순서를 따릅니다. 연도가 바뀌어도 최신 글의 연도에 한 번만 표시합니다.
+- 목록에 없는 글은 단독 글입니다. 비공개 글이나 없는 폴더를 참조하거나, 한 글을 두 번 등록하거나, 같은 연재에 서로 다른 분류를 섞으면 빌드가 실패합니다.
 - 측정한 결과가 있는 글은 `result`에 `label`, `before`, `after`를 적습니다. 홈의 대표 타일과 글 머리말이 같은 기준선으로 전후를 보여줍니다. 본문에 이미 적은 수치만 쓰고, 앞뒤 단위는 같은 계열이어야 합니다.
 - 사진과 도표는 `public/media/`에 둡니다. `Figure`는 확대와 캡션을 지원합니다. 표, 목록, 코드 블록은 Markdown 문법을 사용합니다. `##`와 `###`는 목차에 표시됩니다. 이전한 글의 `<a id="..." />`는 기존 링크를 위한 앵커입니다.
 - 글 전용 시각화는 `components/blog/ArticleFigures.tsx`에서 정의하고 `components/blog/ArticleBody.tsx`에 등록합니다. 원문에 없는 측정값을 추가하지 않습니다.

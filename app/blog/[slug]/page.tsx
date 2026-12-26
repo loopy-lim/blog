@@ -1,14 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import {
-  getArticle,
-  publishedArticles,
-  relatedPosts,
-  type Article,
-  type PostData,
-} from "@/lib/static-data";
-import { seriesPosts } from "@/lib/timeline";
+import { getArticle, publishedArticles, relatedPosts } from "@/lib/static-data";
+import { seriesNavigation } from "@/lib/series";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { PostHeader } from "@/components/blog/PostHeader";
@@ -61,20 +55,8 @@ export default async function BlogPostPage({ params }: Props) {
   const articles = publishedArticles();
   const current = articles.find(({ post: { id } }) => id === post.id);
   if (!current) notFound();
-  const posts = articles.map(({ post: data }) => data);
-  const { title, description, publishedAt, series } = post;
-  const parts = series
-    ? seriesPosts(posts, series)
-        .map((part) => articles.find(({ post: data }) => data.id === part.id))
-        .filter((part): part is Article => !!part)
-    : [];
-  const position = parts.findIndex((part) => part.post.id === post.id);
-  const related =
-    parts.length > 1
-      ? [parts[position + 1]?.post, parts[position - 1]?.post].filter(
-          (part): part is PostData => !!part,
-        )
-      : relatedPosts(posts, post);
+  const { title, description, publishedAt } = post;
+  const series = seriesNavigation(articles, post);
   const url = `${siteConfig.url}/blog/${slug}/`;
   return (
     <div className="page-width max-w-[60rem] pt-5 pb-16 sm:pt-10">
@@ -101,22 +83,23 @@ export default async function BlogPostPage({ params }: Props) {
       </Link>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_200px] xl:gap-16">
         <article className="mx-auto w-full max-w-[44rem] min-w-0">
-          <PostHeader
-            post={post}
-            minutes={current.minutes}
-            parts={parts}
-          />
+          <PostHeader post={post} minutes={current.minutes} series={series} />
           <div className="mb-8 lg:hidden">
             <TableOfContents collapsible />
           </div>
           <div className="article-content">
             <ArticleBody source={body} />
           </div>
-          <RelatedPosts
-            posts={related}
-            nextId={parts[position + 1]?.post.id}
-            series={parts.length > 1 ? series : undefined}
-          />
+          {series ? (
+            <RelatedPosts series={series} />
+          ) : (
+            <RelatedPosts
+              posts={relatedPosts(
+                articles.map((entry) => entry.post),
+                post,
+              )}
+            />
+          )}
           <Link href="/blog" className="text-link mt-10">
             <ChevronLeft size={16} aria-hidden="true" />
             목록으로 돌아가기

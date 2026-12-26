@@ -3,7 +3,9 @@ import path from "node:path";
 import { cache } from "react";
 import { parse } from "yaml";
 import { z } from "zod";
+import { seriesCatalog } from "../content/series";
 import { readingMinutes } from "./reading-time";
+import { indexSeries, type SeriesMembership } from "./series";
 
 const metadata = z
   .object({
@@ -21,8 +23,6 @@ const metadata = z
     tags: z.array(z.string()).default([]),
     category: z.string().optional(),
     question: z.string().trim().min(1).optional(),
-    series: z.string().optional(),
-    seriesOrder: z.number().int().positive().optional(),
     draft: z.boolean().optional(),
     result: z
       .object({
@@ -35,7 +35,7 @@ const metadata = z
   })
   .strict();
 
-export type PostData = z.infer<typeof metadata>;
+export type PostData = z.infer<typeof metadata> & { series?: SeriesMembership };
 export type Article = { post: PostData; minutes: number };
 const root = path.join(process.cwd(), "content");
 
@@ -62,7 +62,14 @@ const articles = cache(() => {
   if (!entries.length) throw new Error("No published articles");
   const ids = new Set(entries.map(({ post }) => post.id));
   if (ids.size !== entries.length) throw new Error("Duplicate article id");
-  return entries;
+  const memberships = indexSeries(
+    seriesCatalog,
+    entries.map(({ post }) => post),
+  );
+  return entries.map(({ post, body }) => ({
+    post: { ...post, series: memberships.get(post.slug) },
+    body,
+  }));
 });
 
 export async function getStaticDatabase() {

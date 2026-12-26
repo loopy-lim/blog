@@ -1,23 +1,14 @@
-import type { Article, PostData } from "./static-data";
-
-export function seriesPosts(posts: PostData[], series: string) {
-  return posts
-    .filter((post) => post.series === series)
-    .sort(
-      (a, b) =>
-        (a.seriesOrder ?? Infinity) - (b.seriesOrder ?? Infinity) ||
-        a.publishedAt.localeCompare(b.publishedAt),
-    );
-}
+import { groupSeries, type Series } from "./series";
+import type { Article } from "./static-data";
 
 export type Station =
   | { type: "year"; year: string }
-  | { type: "thread"; series: string; parts: Article[] }
+  | { type: "thread"; series: Series }
   | { type: "tiles"; articles: Article[] }
   | { type: "post"; article: Article };
 
 export function buildStations(articles: Article[]): Station[] {
-  const posts = articles.map(({ post }) => post);
+  const groups = groupSeries(articles);
   const used = new Set<string>();
   const stations: Station[] = [];
   let year = "";
@@ -29,15 +20,11 @@ export function buildStations(articles: Article[]): Station[] {
       year = publishedYear;
       stations.push({ type: "year", year });
     }
-    if (post.series) {
-      const parts = seriesPosts(posts, post.series)
-        .map((part) => articles.find(({ post: p }) => p.id === part.id))
-        .filter((part): part is Article => !!part);
-      if (parts.length > 1) {
-        parts.forEach((part) => used.add(part.post.id));
-        stations.push({ type: "thread", series: post.series, parts });
-        continue;
-      }
+    const series = post.series && groups.get(post.series.title);
+    if (series && series.parts.length > 1) {
+      series.parts.forEach((part) => used.add(part.post.id));
+      stations.push({ type: "thread", series });
+      continue;
     }
     if (post.result) {
       const group = [article];
