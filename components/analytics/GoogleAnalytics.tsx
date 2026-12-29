@@ -15,14 +15,12 @@ export function GoogleAnalytics({ gaId, gtmId }: GoogleAnalyticsProps) {
     setMounted(true)
   }, [])
 
-  // Don't render if no IDs provided
   if (!mounted || (!gaId && !gtmId)) {
     return null
   }
 
   return (
     <>
-      {/* Google Analytics 4 */}
       {gaId && (
         <>
           <Script
@@ -42,7 +40,6 @@ export function GoogleAnalytics({ gaId, gtmId }: GoogleAnalyticsProps) {
         </>
       )}
 
-      {/* Google Tag Manager */}
       {gtmId && (
         <>
           <Script id="google-tag-manager" strategy="afterInteractive">

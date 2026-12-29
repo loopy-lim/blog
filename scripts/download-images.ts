@@ -3,6 +3,7 @@ import path from "path";
 import crypto from "crypto";
 import sharp from "sharp";
 import { imageSource } from "../lib/image-source";
+import { loadEnvWithLocalFallback } from "./build-env";
 
 const IMAGES_DIR = path.join(process.cwd(), "public", "images", "notion");
 
@@ -26,50 +27,6 @@ async function ensureDirExists(dirPath: string) {
   }
 }
 
-function stripOptionalQuotes(value: string): string {
-  const trimmed = value.trim();
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
-  }
-  return trimmed;
-}
-
-function loadEnvFile(filePath: string, overrideExisting = false) {
-  if (!fs.existsSync(filePath)) return;
-
-  const content = fs.readFileSync(filePath, "utf-8");
-  const lines = content.split(/\r?\n/);
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-
-    const equalsIndex = line.indexOf("=");
-    if (equalsIndex <= 0) continue;
-
-    const key = line.slice(0, equalsIndex).trim();
-    const value = stripOptionalQuotes(line.slice(equalsIndex + 1));
-    if (!key) continue;
-
-    if (overrideExisting || process.env[key] === undefined) {
-      process.env[key] = value;
-    }
-  }
-}
-
-function loadEnvWithLocalFallback() {
-  const envPath = path.join(process.cwd(), ".env");
-  const envLocalPath = path.join(process.cwd(), ".env.local");
-
-  // Base: .env
-  loadEnvFile(envPath, false);
-  // Fallback: .env.local (only if key is missing)
-  loadEnvFile(envLocalPath, false);
-}
-
 function extractImageUrls(blocks: unknown[]): string[] {
   const urls: string[] = [];
 
@@ -89,7 +46,6 @@ function extractImageUrls(blocks: unknown[]): string[] {
       if (imageUrl) urls.push(imageUrl);
     }
 
-    // 재귀적으로 하위 블록에서 이미지 URL 추출
     const directChildren = typedBlock.children as unknown[] | undefined;
     if (Array.isArray(directChildren) && directChildren.length > 0) {
       urls.push(...extractImageUrls(directChildren));
@@ -185,7 +141,6 @@ async function downloadImage(
         return false;
       }
 
-      // 재시도 전 대기 (2초, 4초...)
       await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
     }
   }
@@ -216,7 +171,6 @@ function generateImageFilename(cacheKey: string): string {
   return `${hash}.${extension}`;
 }
 
-// Notion API 직접 호출
 async function getDatabase() {
   if (!process.env.NOTION_DATABASE_ID || !process.env.NOTION_API_KEY) {
     throw new Error("NOTION_DATABASE_ID and NOTION_API_KEY are required");
@@ -342,18 +296,15 @@ export async function downloadNotionImages(): Promise<void> {
   await ensureDirExists(IMAGES_DIR);
 
   try {
-    // 데이터베이스에서 모든 포스트 가져오기
     const database = await getDatabase();
     const posts = database.results;
 
     const allImageUrls: string[] = [];
 
-    // 각 포스트에서 이미지 URL 수집 (커버 이미지 포함)
     for (const post of posts) {
       const title = post.properties.title.title[0]?.plain_text || "Untitled";
       console.log(`Processing: ${title}`);
 
-      // 커버 이미지 URL 추출
       const coverUrl = extractCoverUrl(post as Record<string, unknown>);
       if (coverUrl) {
         console.log(`  Found cover image`);
@@ -372,7 +323,6 @@ export async function downloadNotionImages(): Promise<void> {
     }
     console.log(`Found ${imageGroups.size} unique images`);
 
-    // 이미지 다운로드
     let successCount = 0;
     let failureCount = 0;
     let missingRequired = 0;
@@ -387,7 +337,6 @@ export async function downloadNotionImages(): Promise<void> {
         const filename = generateImageFilename(cacheKey);
         const filePath = path.join(IMAGES_DIR, filename);
 
-        // 이미 존재하면 스킵
         if (fs.existsSync(filePath)) {
           try {
             await sharp(filePath).metadata();
@@ -435,7 +384,6 @@ export async function downloadNotionImages(): Promise<void> {
   }
 }
 
-// CLI에서 실행 가능
 loadEnvWithLocalFallback();
 downloadNotionImages().catch((error) => {
   console.error(error);

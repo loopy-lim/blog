@@ -1,55 +1,10 @@
 import fs from 'fs/promises'
-import fsSync from 'fs'
 import path from 'path'
+import { loadEnvWithLocalFallback } from './build-env'
 import { getBuildDatabase } from './notion-client'
-
-function stripOptionalQuotes(value: string): string {
-  const trimmed = value.trim()
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1)
-  }
-  return trimmed
-}
-
-function loadEnvFile(filePath: string, overrideExisting = false) {
-  if (!fsSync.existsSync(filePath)) return
-
-  const content = fsSync.readFileSync(filePath, 'utf-8')
-  const lines = content.split(/\r?\n/)
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim()
-    if (!line || line.startsWith('#')) continue
-
-    const equalsIndex = line.indexOf('=')
-    if (equalsIndex <= 0) continue
-
-    const key = line.slice(0, equalsIndex).trim()
-    const value = stripOptionalQuotes(line.slice(equalsIndex + 1))
-    if (!key) continue
-
-    if (overrideExisting || process.env[key] === undefined) {
-      process.env[key] = value
-    }
-  }
-}
-
-function loadEnvWithLocalFallback() {
-  const envPath = path.join(process.cwd(), '.env')
-  const envLocalPath = path.join(process.cwd(), '.env.local')
-
-  // Base: .env
-  loadEnvFile(envPath, false)
-  // Fallback: .env.local (only if key is missing)
-  loadEnvFile(envLocalPath, false)
-}
 
 loadEnvWithLocalFallback()
 
-// 데이터 저장 경로
 const DATA_DIR = path.join(process.cwd(), 'data')
 
 export interface PostData {
@@ -71,7 +26,6 @@ export interface BlogData {
   lastUpdated: string
 }
 
-// 데이터 디렉토리 생성
 async function ensureDataDir() {
   try {
     await fs.access(DATA_DIR)
@@ -80,7 +34,6 @@ async function ensureDataDir() {
   }
 }
 
-// 모든 포스트 데이터 수집
 async function collectAllPostsData(): Promise<PostData[]> {
   console.log('🔍 Collecting posts data from Notion...')
 
@@ -126,7 +79,6 @@ async function collectAllPostsData(): Promise<PostData[]> {
   )
 }
 
-// 블로그 데이터 JSON 파일 생성
 async function generateBlogData() {
   console.log('📝 Generating blog data...')
 
@@ -138,14 +90,12 @@ async function generateBlogData() {
     lastUpdated: new Date().toISOString(),
   }
 
-  // 전체 블로그 데이터 저장
   await fs.writeFile(
     path.join(DATA_DIR, 'blog.json'),
     JSON.stringify(blogData, null, 2),
     'utf-8'
   )
 
-  // 개별 포스트 데이터 저장
   for (const post of posts) {
     const postFilePath = path.join(DATA_DIR, `post-${post.slug}.json`)
     await fs.writeFile(
@@ -159,7 +109,6 @@ async function generateBlogData() {
   console.log(`📁 Data saved to: ${DATA_DIR}`)
 }
 
-// 빌드 시점 데이터 생성 함수
 export async function buildData() {
   try {
     await generateBlogData()
@@ -170,7 +119,6 @@ export async function buildData() {
   }
 }
 
-// 스크립트로 실행될 때
 buildData().catch(() => {
   process.exitCode = 1
 })

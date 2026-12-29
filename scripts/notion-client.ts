@@ -1,6 +1,5 @@
 // 빌드용 Notion API 클라이언트 (server-only 없음)
 
-// API 응답 타입 정의
 interface NotionDatabaseResponse {
   results: Array<{
     id: string
@@ -40,7 +39,6 @@ export async function getBuildDatabase(): Promise<NotionDatabaseResponse> {
   }
 
   try {
-    // 직접 fetch 사용
     const response = await fetch(`https://api.notion.com/v1/databases/${process.env.NOTION_DATABASE_ID}/query`, {
       method: 'POST',
       headers: {
@@ -87,7 +85,6 @@ export async function getBuildDatabase(): Promise<NotionDatabaseResponse> {
   }
 }
 
-// 빌드용 페이지 가져오기
 export async function getBuildPage(pageId: string): Promise<NotionPageResponse> {
   try {
     const response = await fetch(`https://api.notion.com/v1/pages/${pageId}`, {
@@ -109,7 +106,6 @@ export async function getBuildPage(pageId: string): Promise<NotionPageResponse> 
   }
 }
 
-// 빌드용 슬러그로 포스트 찾기
 export async function getBuildPostBySlug(slug: string) {
   try {
     const database = await getBuildDatabase()
@@ -140,7 +136,6 @@ export async function getBuildPostBySlug(slug: string) {
   }
 }
 
-// 빌드용 모든 포스트 슬러그 가져오기
 export async function getBuildAllPostSlugs() {
   try {
     const database = await getBuildDatabase()

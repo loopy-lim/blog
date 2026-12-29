@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // 완전 정적 사이트로 변경
   output: 'export',
   trailingSlash: true,
   transpilePackages: ['@unikit-bridge/ui'],
@@ -50,7 +49,6 @@ const nextConfig = {
     ],
   },
 
-  // 성능 최적화 설정
   poweredByHeader: false,
 }
 
